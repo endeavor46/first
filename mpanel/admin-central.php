@@ -1,0 +1,6 @@
+<?php
+session_start();
+?><!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت مرکزی</title><link rel="stylesheet" href="../mpanel/css/style.css"><link rel="stylesheet" href="../assets/css/admin-central.css"></head><body>
+<div class="panel"><aside class="sidebar"><h2>پنل مرکزی</h2><nav><button data-view="dashboard" class="active">داشبورد</button><button data-view="appointments">نوبت‌ها</button><button data-view="services">خدمات</button><button data-view="requests">درخواست‌ها و فایل‌ها</button><button data-view="articles">مقالات</button><button data-view="model">مدل سه‌بعدی</button><a href="model3d/index.php">مدیریت مدل پیشرفته</a></nav></aside><main class="main"><div class="topbar"><h3 id="panelTitle">داشبورد</h3><a href="../index.html">بازگشت به سایت</a></div><div class="content"><section id="dashboardView" class="view active"></section><section id="appointmentsView" class="view"></section><section id="servicesView" class="view"></section><section id="requestsView" class="view"></section><section id="articlesView" class="view"></section><section id="modelView" class="view"></section></div></main></div>
+<script src="../assets/js/admin-central.js?v=20261210"></script></body></html>

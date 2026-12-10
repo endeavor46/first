@@ -1,0 +1,12 @@
+<?php
+require_once __DIR__ . '/../api/database.php';
+ensure_integrated_schema($pdo);
+$services=$pdo->query("SELECT id,name_fa,name_en,duration_minutes,description_fa,description_en FROM appointment_services WHERE active=1 ORDER BY sort_order,id")->fetchAll(PDO::FETCH_ASSOC);
+?><!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رزرو نوبت | کلینیک هنرمند</title><link rel="stylesheet" href="main.css?v=20261210"><link rel="stylesheet" href="assets/css/site-extended.css?v=20261210"></head><body>
+<header class="simple-header"><a class="brand" href="index.html">کلینیک تخصصی هنرمند</a><nav><a href="index.html">خانه</a><a href="booking.php">نوبت‌گیری</a></nav></header>
+<main class="booking-page"><section class="booking-card"><h1>رزرو نوبت آنلاین</h1><div class="steps"><span class="active">۱. خدمت</span><span>۲. زمان</span><span>۳. اطلاعات و عکس</span></div>
+<div class="booking-step active" data-step="1"><h2>انتخاب خدمت</h2><div id="servicesGrid" class="service-grid"></div><button id="toStep2" class="primary-btn" disabled>ادامه</button></div>
+<div class="booking-step" data-step="2"><h2>انتخاب تاریخ و ساعت</h2><input id="bookingDate" type="date"><div id="slotsGrid" class="slots-grid"></div><div class="step-actions"><button class="secondary-btn" data-back="1">قبلی</button><button id="toStep3" class="primary-btn" disabled>ادامه</button></div></div>
+<div class="booking-step" data-step="3"><h2>اطلاعات و تصاویر پا</h2><div class="form-grid"><label>نام و نام خانوادگی<input id="patientName" autocomplete="name"></label><label>شماره موبایل<input id="patientPhone" inputmode="tel" autocomplete="tel"></label><label>ایمیل (اختیاری)<input id="patientEmail" type="email"></label><label class="full">شرح مشکل یا توضیحات<textarea id="patientMessage" maxlength="1500"></textarea></label><label class="full">تصاویر یا PDF<input id="appointmentFiles" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><small>حداکثر ۵ فایل؛ هر فایل تا حد مجاز هاست</small></label></div><div class="step-actions"><button class="secondary-btn" data-back="2">قبلی</button><button id="submitBooking" class="primary-btn">ثبت نوبت</button></div></div>
+<div class="booking-step" data-step="4"><div class="success-box"><h2>درخواست نوبت ثبت شد</h2><p>وضعیت فعلی: در انتظار تأیید تلفنی</p><a href="index.html" class="primary-btn">بازگشت به سایت</a></div></div></section></main>
+<script src="js/booking-integrated.js?v=20261210"></script></body></html>
