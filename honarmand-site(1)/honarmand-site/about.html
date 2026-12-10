@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>درباره ما | هنرمند</title>
+  <meta name="description" content="آزمایشگاه تخصصی ارتوزهای پا با فناوری اسکن سه‌بعدی و ساخت CAD/CAM" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div id="site-header"></div>
+    <main class="main" id="main"></main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("about");
+    document.getElementById("site-header").innerHTML = H.renderHeader("about");
+    document.getElementById("site-footer").innerHTML = H.renderFooter();
+    H.bindMobileMenu();
+    const a = H.getContent().about || {};
+
+    document.getElementById("main").innerHTML = `
+      <section class="hero" style="padding:2.75rem 0 3rem">
+        <div class="container text-center reveal">
+          <p class="section-sub" style="color:#5eead4">${H.escapeHtml(a.subtitle || "درباره ما")}</p>
+          <h1 class="section-title" style="color:#fff;max-width:36rem;margin:.5rem auto">${H.escapeHtml(a.title || "")}</h1>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container" style="max-width:52rem">
+          ${a.image ? `<div class="card reveal" style="overflow:hidden;border-radius:24px;margin-bottom:2rem">
+            <img class="about-media" src="${a.image}" alt="درباره هنرمند" width="1200" height="514" loading="eager" style="width:100%;aspect-ratio:21/9;object-fit:cover">
+          </div>` : ""}
+          <div class="card reveal" style="padding:1.75rem;line-height:1.9;margin-bottom:2rem">
+            <p class="arang-lead" style="margin:0">${H.escapeHtml(a.body || "")}</p>
+          </div>
+          <div class="grid-3">
+            ${(a.cards || []).map((card, i) => `
+              <div class="card reveal" style="padding:1.5rem;text-align:center">
+                <div class="arang-num" style="margin:0 auto 1rem">0${i + 1}</div>
+                <h3 class="font-semibold" style="margin:0 0 .5rem">${H.escapeHtml(card.title)}</h3>
+                <p class="text-sm text-muted" style="margin:0">${H.escapeHtml(card.desc)}</p>
+              </div>`).join("")}
+          </div>
+          <div class="arang-cta-box reveal">
+            <p>آماده همکاری با ما هستید؟</p>
+            <a href="booking.html" class="btn">رزرو نوبت</a>
+          </div>
+        </div>
+      </section>`;
+    if (window.HonarmandUI) HonarmandUI.init();
+  </script>
+</body>
+</html>

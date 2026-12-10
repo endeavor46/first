@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#21B7A8" />
+  <meta name="color-scheme" content="light" />
+  <title>پنل مدیریت | هنرمند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="css/style.css" as="style" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preload" href="js/store.js" as="script" />
+  <style>
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#F9F9F9;color:#111}
+    .page-wrap{min-height:100vh;display:flex;flex-direction:column}
+    .site-header{min-height:3.75rem;background:#fff;border-bottom:1px solid #E5E5E5}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:3.75rem}
+    .hero{background:linear-gradient(#fff,#f0fdfa);padding:2.25rem 0}
+    .hero-media{aspect-ratio:4/3;background:#f0fdfa;border-radius:24px;overflow:hidden}
+    .main{flex:1}
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" /></noscript>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">هنرمند <span class="text-xs text-muted" style="margin-right:.5rem;font-weight:400">پنل مدیریت</span></div>
+      <nav class="admin-nav" id="sideNav">
+        <button type="button" data-tab="dashboard" class="active">📊 داشبورد</button>
+        <button type="button" data-tab="appointments">📅 نوبت‌ها</button>
+        <button type="button" data-tab="patients">👥 بیماران</button>
+        <button type="button" data-tab="services">🩺 خدمات</button>
+        <button type="button" data-tab="articles">📰 مقالات</button>
+        <button type="button" data-tab="faq">❓ سوالات</button>
+        <button type="button" data-tab="model3d">🧊 سه‌بعدی</button>
+        <button type="button" data-tab="catalog">📦 محصولات/بیماری‌ها</button>
+        <button type="button" data-tab="bookingCfg">🗓️ تنظیمات نوبت</button>
+        <button type="button" data-tab="content">✏️ محتوای سایت</button>
+        <button type="button" data-tab="settings">⚙️ تنظیمات</button>
+      </nav>
+      <div style="padding:1rem;border-top:1px solid var(--line)">
+        <div class="text-xs font-medium">مدیر سیستم</div>
+        <a href="index.html" class="text-xs" style="color:var(--brand);display:block;margin-top:.75rem;text-align:center">بازگشت به سایت</a>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-mobile-bar" id="mobileNav"></div>
+      <header class="admin-topbar">
+        <h1 class="font-semibold text-lg" id="pageTitle" style="margin:0">داشبورد</h1>
+        <a href="index.html" class="text-sm text-muted">سایت</a>
+      </header>
+      <div class="admin-content" id="content"></div>
+    </div>
+  </div>
+  <script src="js/store.js"></script>
+  <script>
+    const H = Honarmand;
+    let tab = "dashboard";
+    let selectedApt = null;
+    let aptFilter = "all";
+    let aptSearch = "";
+    let contentDraft = null;
+    let contentSub = "brand";
+
+    const TITLES = {
+      dashboard: "داشبورد",
+      appointments: "مدیریت نوبت‌ها",
+      patients: "بیماران",
+      services: "خدمات",
+      articles: "مقالات",
+      faq: "سوالات متداول",
+      model3d: "مدل سه‌بعدی",
+      catalog: "محصولات و بیماری‌ها",
+      bookingCfg: "تنظیمات نوبت",
+      content: "محتوای سایت",
+      settings: "تنظیمات",
+    };
+
+    function setTab(t) {
+      tab = t;
+      selectedApt = null;
+      document.getElementById("pageTitle").textContent = TITLES[t] || t;
+      document.querySelectorAll("#sideNav button, #mobileNav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === t);
+      });
+      render();
+    }
+
+    // mobile nav
+    document.getElementById("mobileNav").innerHTML = Object.keys(TITLES)
+      .map((k) => `<button type="button" data-tab="${k}">${TITLES[k]}</button>`)
+      .join("");
+    document.querySelectorAll("#sideNav button, #mobileNav button").forEach((b) => {
+      b.addEventListener("click", () => setTab(b.dataset.tab));
+    });
+
+    function renderDashboard() {
+      const list = H.getAppointments();
+      const an = H.getAnalytics();
+      const pending = list.filter((a) => a.status === "pending");
+      const confirmed = list.filter((a) => a.status === "confirmed");
+      const patients = new Set(list.map((a) => a.phone)).size;
+      const recent = list.slice(0, 6);
+      return `
+        <div class="grid-4 mb-6">
+          <div class="card" style="padding:1.25rem"><div class="text-sm text-muted">کل نوبت‌ها</div><div class="text-2xl font-bold">${list.length}</div><div class="text-xs text-muted">${confirmed.length} تایید شده</div></div>
+          <div class="card" style="padding:1.25rem"><div class="text-sm text-muted">در انتظار</div><div class="text-2xl font-bold">${pending.length}</div><div class="text-xs text-muted">نیاز به بررسی</div></div>
+          <div class="card" style="padding:1.25rem"><div class="text-sm text-muted">بازدید کل</div><div class="text-2xl font-bold">${an.totalViews||0}</div><div class="text-xs text-muted">ورود بیمار: ${an.logins||0}</div></div>
+          <div class="card" style="padding:1.25rem"><div class="text-sm text-muted">رزرو ثبت‌شده</div><div class="text-2xl font-bold">${an.bookings||0}</div><div class="text-xs text-muted">بیماران یکتا: ${patients}</div></div>
+        </div>
+        <div class="card mb-6" style="padding:1.25rem">
+          <strong class="text-sm">بازدید صفحات</strong>
+          <div class="flex flex-wrap gap-2 mt-2">
+            ${Object.keys(an.pageViews||{}).map(k => `<span class="chip">${k}: ${(an.pageViews)[k]}</span>`).join('') || '<span class="text-xs text-muted">هنوز بازدیدی ثبت نشده</span>'}
+          </div>
+        </div>
+        <div class="grid-2" style="gap:1.5rem;align-items:start">
+          <div class="card" style="overflow:hidden">
+            <div class="flex justify-between items-center" style="padding:1rem 1.25rem;border-bottom:1px solid var(--line)">
+              <strong>نوبت‌های اخیر</strong>
+              <button type="button" class="text-sm" style="background:none;border:none;color:var(--brand);cursor:pointer" onclick="setTab('appointments')">مدیریت کامل</button>
+            </div>
+            <div class="table-wrap"><table class="data"><thead><tr><th>بیمار</th><th>خدمت</th><th>زمان</th><th>وضعیت</th></tr></thead>
+            <tbody>${recent.map((a) => `<tr><td><div class="font-medium">${a.patientName}</div><div class="text-xs text-muted ltr">${a.phone}</div></td><td class="text-muted">${a.serviceTitle}</td><td class="text-muted">${a.date} · ${a.time}</td><td>${H.statusBadge(a.status)}</td></tr>`).join("")}</tbody></table></div>
+          </div>
+          <div class="card">
+            <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--line)"><strong>در انتظار تایید</strong></div>
+            ${
+              !pending.length
+                ? '<p class="text-sm text-muted" style="padding:1.25rem">نوبتی نیست.</p>'
+                : pending
+                    .map(
+                      (a) => `<div style="padding:1rem 1.25rem;border-bottom:1px solid var(--line)">
+                  <div class="font-medium">${a.patientName}</div>
+                  <div class="text-xs text-muted">${a.serviceTitle} · ${a.date} · ${a.time}</div>
+                  <div class="flex gap-2 mt-2">
+                    <button type="button" class="btn btn-primary btn-sm" data-confirm="${a.id}">تایید</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-reject="${a.id}">رد</button>
+                  </div>
+                </div>`
+                    )
+                    .join("")
+            }
+          </div>
+        </div>`;
+    }
+
+    function renderAppointments() {
+      let list = H.getAppointments();
+      if (aptFilter !== "all") list = list.filter((a) => a.status === aptFilter);
+      if (aptSearch.trim()) {
+        const q = aptSearch.trim();
+        list = list.filter(
+          (a) => a.patientName.includes(q) || a.phone.includes(q) || a.serviceTitle.includes(q)
+        );
+      }
+      const filters = ["all", "pending", "confirmed", "completed", "cancelled", "no_show"];
+      return `
+        <div class="filter-row">
+          ${filters
+            .map(
+              (f) =>
+                `<button type="button" class="chip ${aptFilter === f ? "active" : ""}" data-filter="${f}">${f === "all" ? "همه" : H.STATUS_LABELS[f]}</button>`
+            )
+            .join("")}
+          <input class="form-control" style="max-width:14rem;margin-right:auto" placeholder="جستجو..." value="${aptSearch}" id="aptSearch">
+        </div>
+        <div class="grid-2" style="gap:1.5rem;align-items:start">
+          <div class="card" style="overflow:hidden">
+            <div class="table-wrap"><table class="data"><thead><tr><th>بیمار</th><th>خدمت</th><th>زمان</th><th>وضعیت</th></tr></thead>
+            <tbody>
+              ${
+                !list.length
+                  ? '<tr><td colspan="4" class="text-center text-muted" style="padding:2rem">نوبتی نیست</td></tr>'
+                  : list
+                      .map(
+                        (a) => `<tr class="${selectedApt?.id === a.id ? "selected" : ""}" data-id="${a.id}">
+                    <td><div class="font-medium">${a.patientName}</div><div class="text-xs text-muted ltr">${a.phone}</div></td>
+                    <td class="text-muted">${a.serviceTitle}</td>
+                    <td><div>${a.date}</div><div class="text-xs text-muted ltr">${a.time}</div></td>
+                    <td>${H.statusBadge(a.status)}</td>
+                  </tr>`
+                      )
+                      .join("")
+              }
+            </tbody></table></div>
+          </div>
+          <div class="card" style="padding:1.25rem">
+            ${
+              !selectedApt
+                ? '<p class="text-sm text-muted text-center" style="padding:2rem">یک نوبت انتخاب کنید</p>'
+                : `<h3 class="font-semibold mb-4">جزئیات نوبت</h3>
+              <div class="text-sm" style="display:grid;gap:.75rem">
+                <div class="flex justify-between"><span class="text-muted">نام</span><strong>${selectedApt.patientName}</strong></div>
+                <div class="flex justify-between"><span class="text-muted">موبایل</span><strong class="ltr">${selectedApt.phone}</strong></div>
+                <div class="flex justify-between"><span class="text-muted">خدمت</span><strong>${selectedApt.serviceTitle}</strong></div>
+                <div class="flex justify-between"><span class="text-muted">زمان</span><strong>${selectedApt.date} · ${selectedApt.time}</strong></div>
+                <div class="flex justify-between"><span class="text-muted">وضعیت</span>${H.statusBadge(selectedApt.status)}</div>
+                ${selectedApt.notes ? `<div><div class="text-muted mb-1">یادداشت</div><div style="background:var(--surface);padding:.75rem;border-radius:8px">${selectedApt.notes}</div></div>` : ""}
+              </div>
+              <div class="mt-4" style="border-top:1px solid var(--line);padding-top:1rem">
+                <p class="text-xs text-muted mb-2">تغییر وضعیت</p>
+                <div class="flex flex-wrap gap-2">
+                  ${Object.keys(H.STATUS_LABELS)
+                    .map(
+                      (st) =>
+                        `<button type="button" class="chip ${selectedApt.status === st ? "active" : ""}" data-status="${st}">${H.STATUS_LABELS[st]}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            }
+          </div>
+        </div>`;
+    }
+
+    function renderPatients() {
+      const apts = H.getAppointments();
+      const map = new Map();
+      apts.forEach((a) => {
+        const e = map.get(a.phone);
+        if (!e) map.set(a.phone, { phone: a.phone, name: a.patientName, nid: a.nationalId, count: 1, last: a.date });
+        else {
+          e.count++;
+          e.name = a.patientName;
+          if (a.nationalId) e.nid = a.nationalId;
+        }
+      });
+      const patients = [...map.values()];
+      return `
+        <div class="card" style="overflow:hidden">
+          <div class="table-wrap"><table class="data"><thead><tr><th>نام</th><th>موبایل</th><th>نوبت‌ها</th><th>آخرین</th></tr></thead>
+          <tbody>${patients.map((p) => `<tr><td class="font-medium">${p.name}</td><td class="ltr text-muted">${p.phone}</td><td>${p.count}</td><td class="text-muted">${p.last}</td></tr>`).join("") || '<tr><td colspan="4" class="text-center text-muted" style="padding:2rem">بیماری نیست</td></tr>'}</tbody></table></div>
+        </div>`;
+    }
+
+    function renderServices() {
+      const c = H.getContent();
+      return `
+        <p class="text-sm text-muted mb-4">برای ویرایش کامل متن و تصویر به تب «محتوای سایت» بروید. اینجا فعال/غیرفعال می‌کنید.</p>
+        <div class="grid-3">
+          ${c.services
+            .map(
+              (s) => `<div class="card ${s.active ? "" : "opacity-60"}" style="padding:1.25rem;opacity:${s.active ? 1 : 0.55}">
+              ${s.image ? `<img loading="lazy" decoding="async" src="${s.image}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:1rem">` : ""}
+              <div class="flex justify-between items-center mb-2">
+                <strong>${s.title}</strong>
+                <button type="button" class="chip ${s.active ? "active" : ""}" data-toggle-service="${s.id}">${s.active ? "فعال" : "غیرفعال"}</button>
+              </div>
+              <p class="text-sm text-muted">${s.description}</p>
+              <div class="flex justify-between text-sm mt-2"><span class="text-muted">${s.duration} دقیقه</span><span class="font-semibold" style="color:var(--brand)">${H.formatPrice(s.price)}</span></div>
+            </div>`
+            )
+            .join("")}
+        </div>`;
+    }
+
+    function field(label, value, key, multiline) {
+      const id = "cf_" + key.replace(/\./g, "_");
+      if (multiline)
+        return `<div class="form-group"><label>${label}</label><textarea class="form-control" data-key="${key}" rows="3">${value || ""}</textarea></div>`;
+      return `<div class="form-group"><label>${label}</label><input class="form-control" data-key="${key}" value="${(value || "").replace(/"/g, "&quot;")}"></div>`;
+    }
+
+    function getPath(obj, path) {
+      return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+    }
+    function setPath(obj, path, val) {
+      const parts = path.split(".");
+      let cur = obj;
+      for (let i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+      cur[parts[parts.length - 1]] = val;
+    }
+
+    function renderContent() {
+      if (!contentDraft) contentDraft = H.getContent();
+      const c = contentDraft;
+      const subs = [
+        { id: "brand", label: "برند و تماس" },
+        { id: "home", label: "صفحه اصلی" },
+        { id: "about", label: "درباره ما" },
+        { id: "services", label: "خدمات" },
+        { id: "footer", label: "فوتر" },
+      ];
+      let body = "";
+      if (contentSub === "brand") {
+        body =
+          field("نام برند", c.brand.name, "brand.name") +
+          field("شعار", c.brand.tagline, "brand.tagline") +
+          field("تلفن", c.contact.phone, "contact.phone") +
+          field("ایمیل", c.contact.email, "contact.email") +
+          field("آدرس", c.contact.address, "contact.address") +
+          field("ساعات کاری", c.contact.workHours, "contact.workHours");
+      } else if (contentSub === "home") {
+        body =
+          field("برچسب Hero", c.home.heroBadge, "home.heroBadge") +
+          field("عنوان", c.home.heroTitle, "home.heroTitle") +
+          field("عنوان رنگی", c.home.heroTitleHighlight, "home.heroTitleHighlight") +
+          field("توضیح", c.home.heroDesc, "home.heroDesc", true) +
+          field("دکمه اصلی", c.home.ctaPrimary, "home.ctaPrimary") +
+          field("عنوان خدمات", c.home.servicesTitle, "home.servicesTitle") +
+          field("عنوان چرا ما", c.home.whyTitle, "home.whyTitle") +
+          field("بنر پایانی", c.home.ctaBannerTitle, "home.ctaBannerTitle") +
+          field("متن بنر", c.home.ctaBannerDesc, "home.ctaBannerDesc", true);
+        c.home.stats.forEach((s, i) => {
+          body += `<div class="flex gap-2">${field("آمار " + (i + 1), s.value, "home.stats." + i + ".value")}${field("برچسب", s.label, "home.stats." + i + ".label")}</div>`;
+        });
+        c.home.whyItems.forEach((item, i) => {
+          body += field("مزیت " + (i + 1), item, "home.whyItems." + i);
+        });
+      } else if (contentSub === "about") {
+        body =
+          field("زیرعنوان", c.about.subtitle, "about.subtitle") +
+          field("عنوان", c.about.title, "about.title") +
+          field("متن", c.about.body, "about.body", true);
+        c.about.cards.forEach((card, i) => {
+          body += field("کارت " + (i + 1) + " عنوان", card.title, "about.cards." + i + ".title");
+          body += field("توضیح", card.desc, "about.cards." + i + ".desc");
+        });
+      } else if (contentSub === "services") {
+        body = field("عنوان صفحه", c.servicesPage.title, "servicesPage.title") + field("زیرعنوان", c.servicesPage.subtitle, "servicesPage.subtitle");
+        c.services.forEach((s, i) => {
+          body += `<div class="card" style="padding:1rem;margin-bottom:1rem">
+            <strong>${s.title}</strong>
+            ${field("عنوان", s.title, "services." + i + ".title")}
+            ${field("توضیح", s.description, "services." + i + ".description", true)}
+            ${field("مدت (دقیقه)", String(s.duration), "services." + i + ".duration")}
+            ${field("قیمت", String(s.price), "services." + i + ".price")}
+          </div>`;
+        });
+      } else if (contentSub === "footer") {
+        body = field("متن فوتر", c.footer.aboutText, "footer.aboutText", true) + field("کپی‌رایت", c.footer.copyright, "footer.copyright");
+      }
+
+      return `
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${subs.map((s) => `<button type="button" class="chip ${contentSub === s.id ? "active" : ""}" data-csub="${s.id}">${s.label}</button>`).join("")}
+        </div>
+        <div class="card" style="padding:1.25rem">
+          ${body}
+          <div class="flex gap-2 mt-4">
+            <button type="button" class="btn btn-primary" id="saveContent">ذخیره تغییرات</button>
+            <button type="button" class="btn btn-secondary" id="resetContent">بازنشانی پیش‌فرض</button>
+            <span class="text-sm" style="color:#047857;align-self:center" id="saveMsg"></span>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-2">بعد از ذخیره، صفحات سایت (index.html و …) متن جدید را نشان می‌دهند.</p>`;
+    }
+
+    function renderSettings() {
+      const c = H.getContent();
+      return `
+        <form class="card" style="padding:1.5rem;max-width:32rem" id="settingsForm">
+          <h3 class="font-semibold mb-4">اطلاعات کلینیک</h3>
+          ${field("نام برند", c.brand.name, "brand.name")}
+          ${field("تلفن", c.contact.phone, "contact.phone")}
+          ${field("ایمیل", c.contact.email, "contact.email")}
+          ${field("آدرس", c.contact.address, "contact.address")}
+          <button type="submit" class="btn btn-primary mt-2">ذخیره</button>
+          <span class="text-sm" style="color:#047857;margin-right:.75rem" id="setMsg"></span>
+        </form>`;
+    }
+
+
+    function renderArticles() {
+      const list = H.getArticles();
+      return `
+        <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+          <p class="text-sm text-muted" style="margin:0">${list.length} مقاله</p>
+          <button type="button" class="btn btn-primary btn-sm" id="artNew">مقاله جدید</button>
+        </div>
+        <div id="artEditor" class="card hidden" style="padding:1.25rem;margin-bottom:1rem">
+          <input type="hidden" id="artId" />
+          <div class="form-group"><label>عنوان</label><input class="form-control" id="artTitle" /></div>
+          <div class="form-group"><label>خلاصه</label><textarea class="form-control" id="artExcerpt" rows="2"></textarea></div>
+          <div class="form-group"><label>متن کامل</label><textarea class="form-control" id="artBody" rows="6"></textarea></div>
+          <div class="form-group"><label>برچسب‌ها (با ویرگول)</label><input class="form-control" id="artTags" /></div>
+          <label class="text-sm flex items-center gap-2 mb-4"><input type="checkbox" id="artPub" checked /> منتشر شود</label>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-primary btn-sm" id="artSave">ذخیره</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="artCancel">انصراف</button>
+          </div>
+        </div>
+        <div class="card" style="overflow:hidden">
+          <div class="table-wrap"><table class="data"><thead><tr><th>عنوان</th><th>وضعیت</th><th>تاریخ</th><th></th></tr></thead>
+          <tbody>
+            ${list.map(a => `<tr>
+              <td class="font-medium">${H.escapeHtml(a.title)}</td>
+              <td>${a.published ? '<span class="badge-status st-confirmed">منتشر</span>' : '<span class="badge-status st-pending">پیش‌نویس</span>'}</td>
+              <td class="text-muted text-sm">${H.escapeHtml(a.createdAt||'')}</td>
+              <td>
+                <button type="button" class="btn btn-secondary btn-sm" data-edit-art="${a.id}">ویرایش</button>
+                <button type="button" class="btn btn-sm btn-danger" data-del-art="${a.id}">حذف</button>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted" style="padding:2rem">مقاله‌ای نیست</td></tr>'}
+          </tbody></table></div>
+        </div>`;
+    }
+
+    function renderFaqAdmin() {
+      const list = H.getFaq();
+      return `
+        <p class="text-sm text-muted mb-4">سوالات صفحه faq.html را از اینجا مدیریت کنید.</p>
+        <div id="faqList">
+          ${list.map((f,i) => `
+            <div class="card" style="padding:1rem;margin-bottom:.75rem" data-faq-i="${i}">
+              <div class="form-group"><label>سوال</label><input class="form-control faq-q-in" value="${H.escapeHtml(f.q)}" /></div>
+              <div class="form-group"><label>پاسخ</label><textarea class="form-control faq-a-in" rows="2">${H.escapeHtml(f.a)}</textarea></div>
+              <button type="button" class="btn btn-sm btn-danger" data-del-faq="${i}">حذف</button>
+            </div>`).join('')}
+        </div>
+        <div class="flex gap-2 mt-4">
+          <button type="button" class="btn btn-secondary btn-sm" id="faqAdd">افزودن سوال</button>
+          <button type="button" class="btn btn-primary btn-sm" id="faqSave">ذخیره همه</button>
+          <span class="text-sm" style="color:#047857" id="faqMsg"></span>
+        </div>`;
+    }
+
+    function renderModel3d() {
+      const meta = H.get3dMeta();
+      return `
+        <p class="text-sm text-muted mb-4">مدل روی صفحه اصلی نمایش داده می‌شود. ترجیحاً فایل <strong>glb</strong> فشرده (زیر ۵MB) آپلود کنید یا لینک مستقیم بدهید.</p>
+        <div class="card" style="padding:1.25rem;max-width:36rem">
+          <div class="form-group">
+            <label>آپلود فایل .glb / .gltf (تا ۱۵MB — ذخیره در IndexedDB)</label>
+            <input type="file" id="m3dFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>یا آدرس URL مدل</label>
+            <input class="form-control ltr" id="m3dUrl" placeholder="https://.../model.glb" value="${H.escapeHtml(meta.source==='url' ? meta.url : '')}" />
+          </div>
+          <p class="text-xs text-muted mb-4">وضعیت فعلی: ${meta.source ? (meta.source === 'idb' ? 'فایل آپلودشده — ' + H.escapeHtml(meta.name) : 'URL — ' + H.escapeHtml(meta.name)) : 'مدلی تنظیم نشده'}</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary btn-sm" id="m3dSaveFile">ذخیره آپلود</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="m3dSaveUrl">ذخیره URL</button>
+            <button type="button" class="btn btn-sm btn-danger" id="m3dClear">حذف مدل</button>
+            <span class="text-sm" id="m3dMsg" style="color:#047857"></span>
+          </div>
+        </div>`;
+    }
+
+
+    function renderCatalog() {
+      const products = H.getProducts();
+      const diseases = H.getDiseases();
+      const block = (type, list) => list.map((item, i) => `
+        <div class="card" style="padding:1rem;margin-bottom:.75rem" data-cat="${type}" data-i="${i}">
+          <div class="form-group"><label>عنوان</label><input class="form-control cat-title" value="${H.escapeHtml(item.title||'')}" /></div>
+          <div class="form-group"><label>خلاصه</label><input class="form-control cat-summary" value="${H.escapeHtml(item.summary||'')}" /></div>
+          <div class="form-group"><label>متن</label><textarea class="form-control cat-body" rows="3">${H.escapeHtml(item.body||'')}</textarea></div>
+          <div class="form-group"><label>تصویر (آپلود)</label>
+            <input type="file" accept="image/*" class="form-control cat-file" />
+            ${item.image ? `<img src="${item.image}" alt="" style="max-height:80px;margin-top:.5rem;border-radius:8px">` : ''}
+          </div>
+        </div>`).join('');
+      return `
+        <p class="text-sm text-muted mb-4">هر مورد صفحه اختصاصی دارد. پس از ذخیره، منو همگام می‌شود.</p>
+        <h3 class="font-semibold mb-2">محصولات</h3>
+        <div id="prodList">${block('products', products)}</div>
+        <h3 class="font-semibold mb-2 mt-6">بیماری‌ها</h3>
+        <div id="disList">${block('diseases', diseases)}</div>
+        <button type="button" class="btn btn-primary mt-4" id="catSave">ذخیره همه + همگام‌سازی منو</button>
+        <span class="text-sm" style="color:#047857;margin-right:.75rem" id="catMsg"></span>`;
+    }
+
+    function renderBookingCfg() {
+      const s = H.getBookingSettings();
+      const days = [
+        { v: 0, l: "یکشنبه" }, { v: 1, l: "دوشنبه" }, { v: 2, l: "سه‌شنبه" },
+        { v: 3, l: "چهارشنبه" }, { v: 4, l: "پنجشنبه" }, { v: 5, l: "جمعه" }, { v: 6, l: "شنبه" }
+      ];
+      return `
+        <div class="card" style="padding:1.25rem;max-width:36rem">
+          <div class="form-group">
+            <label>تا چند روز آینده بتوان نوبت گرفت؟</label>
+            <input type="number" min="1" max="90" class="form-control ltr" id="bkMax" value="${s.maxDaysAhead||14}" />
+          </div>
+          <div class="form-group">
+            <label>روزهای تعطیل هفتگی (بسته)</label>
+            <div class="flex flex-wrap gap-2">
+              ${days.map(d => `<label class="chip ${(s.closedWeekdays||[]).includes(d.v)?'active':''}" style="cursor:pointer">
+                <input type="checkbox" class="bkWd" value="${d.v}" ${(s.closedWeekdays||[]).includes(d.v)?'checked':''} style="margin-left:.35rem" />${d.l}
+              </label>`).join('')}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>تاریخ‌های تعطیل خاص (YYYY-MM-DD هر خط یکی)</label>
+            <textarea class="form-control ltr" id="bkDates" rows="4" placeholder="2026-12-25">${(s.closedDates||[]).join('\\n')}</textarea>
+          </div>
+          <div class="form-group">
+            <label>ساعت‌های قابل رزرو (هر خط یک ساعت، مثل ۱۰:۳۰)</label>
+            <textarea class="form-control" id="bkSlots" rows="5">${(s.slotTimes||[]).join('\\n')}</textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="bkSave">ذخیره تنظیمات نوبت</button>
+          <span class="text-sm" style="color:#047857;margin-right:.5rem" id="bkMsg"></span>
+        </div>`;
+    }
+
+    function render() {
+      const el = document.getElementById("content");
+      if (tab === "dashboard") el.innerHTML = renderDashboard();
+      else if (tab === "appointments") el.innerHTML = renderAppointments();
+      else if (tab === "patients") el.innerHTML = renderPatients();
+      else if (tab === "services") el.innerHTML = renderServices();
+      else if (tab === "articles") el.innerHTML = renderArticles();
+      else if (tab === "faq") el.innerHTML = renderFaqAdmin();
+      else if (tab === "model3d") el.innerHTML = renderModel3d();
+      else if (tab === "catalog") el.innerHTML = renderCatalog();
+      else if (tab === "bookingCfg") el.innerHTML = renderBookingCfg();
+      else if (tab === "content") el.innerHTML = renderContent();
+      else if (tab === "settings") el.innerHTML = renderSettings();
+      bind();
+    }
+
+    function bind() {
+      document.querySelectorAll("[data-confirm]").forEach((b) => {
+        b.onclick = () => {
+          H.updateAppointmentStatus(b.dataset.confirm, "confirmed");
+          render();
+        };
+      });
+      document.querySelectorAll("[data-reject]").forEach((b) => {
+        b.onclick = () => {
+          H.updateAppointmentStatus(b.dataset.reject, "cancelled");
+          render();
+        };
+      });
+      document.querySelectorAll("[data-filter]").forEach((b) => {
+        b.onclick = () => {
+          aptFilter = b.dataset.filter;
+          render();
+        };
+      });
+      const search = document.getElementById("aptSearch");
+      if (search) {
+        search.oninput = () => {
+          aptSearch = search.value;
+        };
+        search.onchange = () => render();
+        search.onkeydown = (e) => {
+          if (e.key === "Enter") render();
+        };
+      }
+      document.querySelectorAll("tr[data-id]").forEach((tr) => {
+        tr.onclick = () => {
+          selectedApt = H.getAppointments().find((a) => a.id === tr.dataset.id);
+          render();
+        };
+      });
+      document.querySelectorAll("[data-status]").forEach((b) => {
+        b.onclick = () => {
+          if (!selectedApt) return;
+          H.updateAppointmentStatus(selectedApt.id, b.dataset.status);
+          selectedApt = H.getAppointments().find((a) => a.id === selectedApt.id);
+          render();
+        };
+      });
+      document.querySelectorAll("[data-toggle-service]").forEach((b) => {
+        b.onclick = () => {
+          const c = H.getContent();
+          const s = c.services.find((x) => x.id === b.dataset.toggleService);
+          if (s) {
+            s.active = !s.active;
+            H.saveContent(c);
+            render();
+          }
+        };
+      });
+      document.querySelectorAll("[data-csub]").forEach((b) => {
+        b.onclick = () => {
+          // sync draft fields first
+          syncContentDraft();
+          contentSub = b.dataset.csub;
+          render();
+        };
+      });
+      const saveBtn = document.getElementById("saveContent");
+      if (saveBtn) {
+        saveBtn.onclick = () => {
+          syncContentDraft();
+          H.saveContent(contentDraft);
+          document.getElementById("saveMsg").textContent = "ذخیره شد ✓";
+        };
+      }
+      const resetBtn = document.getElementById("resetContent");
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          if (confirm("بازنشانی همه محتوا؟")) {
+            H.resetContent();
+            contentDraft = H.getContent();
+            render();
+          }
+        };
+      }
+
+      // articles
+      const artNew = document.getElementById("artNew");
+      if (artNew) artNew.onclick = () => {
+        document.getElementById("artEditor").classList.remove("hidden");
+        document.getElementById("artId").value = "art-" + Date.now();
+        document.getElementById("artTitle").value = "";
+        document.getElementById("artExcerpt").value = "";
+        document.getElementById("artBody").value = "";
+        document.getElementById("artTags").value = "";
+        document.getElementById("artPub").checked = true;
+      };
+      const artCancel = document.getElementById("artCancel");
+      if (artCancel) artCancel.onclick = () => document.getElementById("artEditor").classList.add("hidden");
+      const artSave = document.getElementById("artSave");
+      if (artSave) artSave.onclick = () => {
+        const id = document.getElementById("artId").value;
+        const existing = H.getArticleById(id);
+        H.upsertArticle({
+          id,
+          title: document.getElementById("artTitle").value.trim() || "بدون عنوان",
+          excerpt: document.getElementById("artExcerpt").value.trim(),
+          body: document.getElementById("artBody").value.trim(),
+          tags: document.getElementById("artTags").value.trim(),
+          published: document.getElementById("artPub").checked,
+          createdAt: (existing && existing.createdAt) || new Date().toLocaleDateString("fa-IR"),
+          slug: id,
+        });
+        render();
+      };
+      document.querySelectorAll("[data-edit-art]").forEach((b) => {
+        b.onclick = () => {
+          const a = H.getArticleById(b.dataset.editArt);
+          if (!a) return;
+          document.getElementById("artEditor").classList.remove("hidden");
+          document.getElementById("artId").value = a.id;
+          document.getElementById("artTitle").value = a.title || "";
+          document.getElementById("artExcerpt").value = a.excerpt || "";
+          document.getElementById("artBody").value = a.body || "";
+          document.getElementById("artTags").value = a.tags || "";
+          document.getElementById("artPub").checked = !!a.published;
+        };
+      });
+      document.querySelectorAll("[data-del-art]").forEach((b) => {
+        b.onclick = () => {
+          if (confirm("حذف مقاله؟")) { H.deleteArticle(b.dataset.delArt); render(); }
+        };
+      });
+      // faq
+      const faqAdd = document.getElementById("faqAdd");
+      if (faqAdd) faqAdd.onclick = () => {
+        const list = H.getFaq();
+        list.push({ id: "f" + Date.now(), q: "سوال جدید", a: "پاسخ" });
+        H.saveFaq(list);
+        render();
+      };
+      const faqSave = document.getElementById("faqSave");
+      if (faqSave) faqSave.onclick = () => {
+        const items = [];
+        document.querySelectorAll("#faqList [data-faq-i]").forEach((el) => {
+          items.push({
+            id: "f" + el.dataset.faqI + "-" + Date.now(),
+            q: el.querySelector(".faq-q-in").value,
+            a: el.querySelector(".faq-a-in").value,
+          });
+        });
+        H.saveFaq(items);
+        document.getElementById("faqMsg").textContent = "ذخیره شد ✓";
+      };
+      document.querySelectorAll("[data-del-faq]").forEach((b) => {
+        b.onclick = () => {
+          const list = H.getFaq();
+          list.splice(parseInt(b.dataset.delFaq, 10), 1);
+          H.saveFaq(list);
+          render();
+        };
+      });
+      // 3d
+      const m3dSaveFile = document.getElementById("m3dSaveFile");
+      if (m3dSaveFile) m3dSaveFile.onclick = () => {
+        const f = document.getElementById("m3dFile").files[0];
+        const msg = document.getElementById("m3dMsg");
+        if (!f) { msg.textContent = "فایل انتخاب کنید"; msg.style.color = "#b91c1c"; return; }
+        msg.textContent = "در حال ذخیره..."; msg.style.color = "#666";
+        H.save3dFile(f).then(() => {
+          msg.textContent = "ذخیره شد ✓"; msg.style.color = "#047857";
+          setTimeout(render, 600);
+        }).catch((e) => { msg.textContent = e.message || "خطا"; msg.style.color = "#b91c1c"; });
+      };
+      const m3dSaveUrl = document.getElementById("m3dSaveUrl");
+      if (m3dSaveUrl) m3dSaveUrl.onclick = () => {
+        const msg = document.getElementById("m3dMsg");
+        H.save3dUrl(document.getElementById("m3dUrl").value).then(() => {
+          msg.textContent = "URL ذخیره شد ✓"; msg.style.color = "#047857";
+          setTimeout(render, 500);
+        });
+      };
+      const m3dClear = document.getElementById("m3dClear");
+      if (m3dClear) m3dClear.onclick = () => {
+        if (!confirm("حذف مدل؟")) return;
+        H.clear3d().then(() => render());
+      };
+
+
+      const catSave = document.getElementById("catSave");
+      if (catSave) catSave.onclick = async () => {
+        const readList = async (sel, existing) => {
+          const cards = document.querySelectorAll(sel + " [data-i]");
+          const out = [];
+          for (const el of cards) {
+            const i = parseInt(el.dataset.i, 10);
+            const base = existing[i] || { id: "item-" + Date.now() + "-" + i };
+            let image = base.image || "";
+            const file = el.querySelector(".cat-file")?.files?.[0];
+            if (file) {
+              try { image = await H.fileToDataUrl(file); } catch (e) { alert(e.message); }
+            }
+            out.push({
+              ...base,
+              title: el.querySelector(".cat-title").value.trim(),
+              summary: el.querySelector(".cat-summary").value.trim(),
+              body: el.querySelector(".cat-body").value.trim(),
+              image,
+            });
+          }
+          return out;
+        };
+        const products = await readList("#prodList", H.getProducts());
+        const diseases = await readList("#disList", H.getDiseases());
+        H.saveProducts(products);
+        H.saveDiseases(diseases);
+        H.syncMenuFromCatalog();
+        document.getElementById("catMsg").textContent = "ذخیره شد ✓";
+      };
+      const bkSave = document.getElementById("bkSave");
+      if (bkSave) bkSave.onclick = () => {
+        const closedWeekdays = [];
+        document.querySelectorAll(".bkWd:checked").forEach((c) => closedWeekdays.push(parseInt(c.value, 10)));
+        const closedDates = document.getElementById("bkDates").value.split(/\\n/).map((x) => x.trim()).filter(Boolean);
+        const slotTimes = document.getElementById("bkSlots").value.split(/\\n/).map((x) => x.trim()).filter(Boolean);
+        const maxDaysAhead = parseInt(document.getElementById("bkMax").value, 10) || 14;
+        H.saveBookingSettings({ maxDaysAhead, closedWeekdays, closedDates, slotTimes, slotCapacity: 1 });
+        document.getElementById("bkMsg").textContent = "ذخیره شد ✓";
+      };
+      const sf = document.getElementById("settingsForm");
+      if (sf) {
+        sf.onsubmit = (e) => {
+          e.preventDefault();
+          const c = H.getContent();
+          sf.querySelectorAll("[data-key]").forEach((inp) => {
+            setPath(c, inp.dataset.key, inp.value);
+          });
+          H.saveContent(c);
+          document.getElementById("setMsg").textContent = "ذخیره شد ✓";
+        };
+      }
+    }
+
+    function syncContentDraft() {
+      if (!contentDraft) return;
+      document.querySelectorAll("#content [data-key]").forEach((inp) => {
+        let val = inp.value;
+        const key = inp.dataset.key;
+        if (key.includes("duration") || key.includes("price")) val = parseInt(val, 10) || 0;
+        // handle array indices like home.stats.0.value
+        const parts = key.split(".");
+        let cur = contentDraft;
+        for (let i = 0; i < parts.length - 1; i++) {
+          const p = parts[i];
+          const next = parts[i + 1];
+          if (/^\d+$/.test(next)) {
+            // cur[p] is array
+            if (!cur[p]) cur[p] = [];
+            cur = cur[p];
+          } else if (/^\d+$/.test(p)) {
+            cur = cur[parseInt(p, 10)];
+          } else {
+            if (!cur[p]) cur[p] = {};
+            cur = cur[p];
+          }
+        }
+        const last = parts[parts.length - 1];
+        if (/^\d+$/.test(last)) cur[parseInt(last, 10)] = val;
+        else cur[last] = val;
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

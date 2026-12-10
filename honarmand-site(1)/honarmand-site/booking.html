@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>نوبت‌دهی آنلاین | هنرمند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div id="site-header"></div>
+    <main class="main section">
+      <div class="container" style="max-width:48rem">
+        <div class="text-center mb-6 reveal">
+          <p class="section-sub">نوبت‌دهی</p>
+          <h1 class="section-title">رزرو نوبت آنلاین</h1>
+          <p class="text-muted" id="bookingHint" style="max-width:28rem;margin:.5rem auto 0">خدمت، زمان و اطلاعات خود را وارد کنید</p>
+        </div>
+        <div id="wizard"></div>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("booking");
+    document.getElementById("site-header").innerHTML = H.renderHeader("booking");
+    document.getElementById("site-footer").innerHTML = H.renderFooter();
+    H.bindMobileMenu();
+    if (window.HonarmandUI) HonarmandUI.init();
+
+    const settings = H.getBookingSettings();
+    document.getElementById("bookingHint").textContent =
+      "امکان رزرو تا " + (settings.maxDaysAhead || 14) + " روز آینده · روزهای تعطیل در تقویم نمایش داده نمی‌شوند";
+
+    let step = 1;
+    let serviceId = null;
+    let selectedDate = null;
+    let selectedTime = "";
+    let form = { fullName: "", phone: "", nationalId: "", notes: "" };
+    let errorMsg = "";
+
+    function services() {
+      return H.getContent().services.filter((s) => s.active);
+    }
+
+    function render() {
+      const root = document.getElementById("wizard");
+      if (step === 5) {
+        const s = services().find((x) => x.id === serviceId);
+        root.innerHTML = `
+          <div class="card text-center" style="padding:2rem">
+            <div style="font-size:3rem;margin-bottom:1rem">✓</div>
+            <h2 class="font-bold text-2xl" style="margin:0 0 .5rem">نوبت شما ثبت شد</h2>
+            <p class="text-muted text-sm">وضعیت: <strong style="color:#b45309">در انتظار تایید</strong></p>
+            <div class="card" style="background:var(--surface);padding:1rem;margin:1.5rem 0;text-align:right;font-size:.875rem">
+              <div class="flex justify-between mb-2"><span class="text-muted">خدمت</span><span class="font-semibold">${H.escapeHtml(s?.title || "")}</span></div>
+              <div class="flex justify-between mb-2"><span class="text-muted">تاریخ</span><span class="font-semibold">${selectedDate.toLocaleDateString("fa-IR")}</span></div>
+              <div class="flex justify-between mb-2"><span class="text-muted">ساعت</span><span class="font-semibold">${selectedTime}</span></div>
+              <div class="flex justify-between"><span class="text-muted">نام</span><span class="font-semibold">${H.escapeHtml(form.fullName)}</span></div>
+            </div>
+            <div class="flex flex-wrap gap-2" style="justify-content:center">
+              <a href="patient.html" class="btn btn-primary">ورود به پنل بیمار</a>
+              <button type="button" class="btn btn-secondary" id="btnAgain">رزرو نوبت دیگر</button>
+            </div>
+          </div>`;
+        document.getElementById("btnAgain").onclick = () => location.reload();
+        return;
+      }
+
+      const steps = ["خدمت", "زمان", "اطلاعات", "تایید"];
+      const stepsHtml = steps
+        .map((label, i) => {
+          const n = i + 1;
+          const cls = step === n ? "active" : step > n ? "done" : "";
+          return (
+            (i > 0 ? `<div class="step-line ${step > n ? "done" : ""}"></div>` : "") +
+            `<div class="step-item ${cls}"><div class="step-circle">${step > n ? "✓" : n}</div><span class="step-label">${label}</span></div>`
+          );
+        })
+        .join("");
+
+      let body = "";
+      if (step === 1) {
+        const list = services();
+        if (!list.length) {
+          body = `<p class="text-muted">در حال حاضر خدمت فعالی برای رزرو تعریف نشده است.</p>`;
+        } else {
+          body = `<h2 class="font-bold text-xl mb-4">انتخاب خدمت</h2>
+          <div class="grid-3">
+            ${list
+              .map(
+                (s) => `<button type="button" class="service-pick ${serviceId === s.id ? "selected" : ""}" data-id="${s.id}">
+              <div class="icon-box">${s.icon || "•"}</div>
+              <div class="font-semibold">${H.escapeHtml(s.title)}</div>
+              <p class="text-xs text-muted" style="margin:.35rem 0">${H.escapeHtml(s.description)}</p>
+              <div class="text-xs" style="color:var(--brand)">${s.duration} دقیقه</div>
+            </button>`
+              )
+              .join("")}
+          </div>`;
+        }
+      } else if (step === 2) {
+        const days = H.getAvailableDays();
+        const slots = H.getSlotTimes();
+        const taken = selectedDate ? H.getTakenSlots(H.toDateKey(selectedDate)) : [];
+        body = `<h2 class="font-bold text-xl mb-4">انتخاب تاریخ و ساعت</h2>
+          ${!days.length ? `<p class="text-muted">در بازه مجاز، روز قابل رزروی وجود ندارد. تنظیمات را در پنل مدیریت بررسی کنید.</p>` : `
+          <p class="text-sm font-medium mb-2">تاریخ</p>
+          <div class="date-strip mb-4">
+            ${days
+              .map((d) => {
+                const key = H.toDateKey(d);
+                const sel = selectedDate && H.toDateKey(selectedDate) === key;
+                return `<button type="button" class="date-chip ${sel ? "selected" : ""}" data-key="${key}">
+                  <div class="d-week">${d.toLocaleDateString("fa-IR", { weekday: "short" })}</div>
+                  <div class="d-day">${d.toLocaleDateString("fa-IR", { day: "numeric" })}</div>
+                  <div class="d-month">${d.toLocaleDateString("fa-IR", { month: "short" })}</div>
+                </button>`;
+              })
+              .join("")}
+          </div>
+          <p class="text-sm font-medium mb-2">ساعت</p>
+          ${
+            !selectedDate
+              ? '<p class="text-sm text-muted">ابتدا تاریخ را انتخاب کنید</p>'
+              : `<div class="time-grid">${slots
+                  .map((t) => {
+                    const isTaken = taken.includes(t);
+                    return `<button type="button" class="time-chip ${selectedTime === t ? "selected" : ""} ${isTaken ? "taken" : ""}" data-time="${t}" ${isTaken ? "disabled" : ""}>${t}</button>`;
+                  })
+                  .join("")}</div>
+                ${taken.length ? '<p class="text-xs text-muted mt-2">ساعت‌های خط‌خورده قبلاً رزرو شده‌اند.</p>' : ""}`
+          }`}`;
+      } else if (step === 3) {
+        body = `<h2 class="font-bold text-xl mb-4">اطلاعات بیمار</h2>
+          ${errorMsg ? `<p class="text-sm" style="color:#b91c1c;margin-bottom:1rem">${errorMsg}</p>` : ""}
+          <div class="form-group"><label>نام و نام خانوادگی *</label>
+            <input class="form-control" id="fName" value="${H.escapeHtml(form.fullName)}" placeholder="مثال: علی رضایی" autocomplete="name"></div>
+          <div class="form-group"><label>شماره موبایل *</label>
+            <input class="form-control ltr" id="fPhone" value="${H.escapeHtml(form.phone)}" placeholder="09123456789" inputmode="tel" autocomplete="tel"></div>
+          <div class="form-group"><label>کد ملی (اختیاری)</label>
+            <input class="form-control ltr" id="fNid" value="${H.escapeHtml(form.nationalId)}" inputmode="numeric"></div>
+          <div class="form-group"><label>توضیحات</label>
+            <textarea class="form-control" id="fNotes">${H.escapeHtml(form.notes)}</textarea></div>`;
+      } else if (step === 4) {
+        const s = services().find((x) => x.id === serviceId);
+        // re-validate slot still free
+        const key = H.toDateKey(selectedDate);
+        const stillOk = H.isDateBookable(selectedDate) && !H.getTakenSlots(key).includes(selectedTime);
+        body = `<h2 class="font-bold text-xl mb-4">تایید نهایی</h2>
+          ${!stillOk ? `<p class="text-sm" style="color:#b91c1c">این زمان دیگر در دسترس نیست. لطفاً بازگردید و زمان دیگری انتخاب کنید.</p>` : ""}
+          <div class="card" style="background:var(--surface);padding:1.25rem;font-size:.875rem">
+            <div class="flex justify-between mb-2" style="border-bottom:1px solid var(--line);padding-bottom:.75rem"><span class="text-muted">خدمت</span><strong>${H.escapeHtml(s?.title)}</strong></div>
+            <div class="flex justify-between mb-2" style="border-bottom:1px solid var(--line);padding-bottom:.75rem"><span class="text-muted">تاریخ</span><strong>${selectedDate.toLocaleDateString("fa-IR")}</strong></div>
+            <div class="flex justify-between mb-2" style="border-bottom:1px solid var(--line);padding-bottom:.75rem"><span class="text-muted">ساعت</span><strong>${selectedTime}</strong></div>
+            <div class="flex justify-between mb-2" style="border-bottom:1px solid var(--line);padding-bottom:.75rem"><span class="text-muted">نام</span><strong>${H.escapeHtml(form.fullName)}</strong></div>
+            <div class="flex justify-between"><span class="text-muted">موبایل</span><strong class="ltr">${H.normalizePhone(form.phone)}</strong></div>
+          </div>
+          <p class="text-xs text-muted mt-4">نوبت با وضعیت «در انتظار تایید» ثبت می‌شود.</p>`;
+      }
+
+      const canNext =
+        (step === 1 && !!serviceId) ||
+        (step === 2 && selectedDate && selectedTime) ||
+        (step === 3 && form.fullName.trim().length > 2 && H.normalizePhone(form.phone).length >= 11);
+
+      root.innerHTML = `
+        <div class="wizard-steps">${stepsHtml}</div>
+        <div class="card" style="padding:1.5rem">
+          ${body}
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-secondary ${step === 1 ? "hidden" : ""}" id="btnBack">قبلی</button>
+            ${
+              step < 4
+                ? `<button type="button" class="btn btn-primary" id="btnNext" ${canNext ? "" : "disabled"}>بعدی</button>`
+                : `<button type="button" class="btn btn-primary" id="btnSubmit">ثبت نهایی نوبت</button>`
+            }
+          </div>
+        </div>`;
+
+      root.querySelectorAll(".service-pick").forEach((el) => {
+        el.onclick = () => { serviceId = el.dataset.id; render(); };
+      });
+      root.querySelectorAll(".date-chip").forEach((el) => {
+        el.onclick = () => {
+          selectedDate = H.getAvailableDays().find((d) => H.toDateKey(d) === el.dataset.key) || null;
+          selectedTime = "";
+          render();
+        };
+      });
+      root.querySelectorAll(".time-chip:not([disabled])").forEach((el) => {
+        el.onclick = () => { selectedTime = el.dataset.time; render(); };
+      });
+      const bn = document.getElementById("btnNext");
+      const bb = document.getElementById("btnBack");
+      const bs = document.getElementById("btnSubmit");
+      if (bn) bn.onclick = () => {
+        if (step === 3) {
+          form.fullName = document.getElementById("fName").value;
+          form.phone = document.getElementById("fPhone").value;
+          form.nationalId = document.getElementById("fNid").value;
+          form.notes = document.getElementById("fNotes").value;
+          errorMsg = "";
+          if (form.fullName.trim().length < 3) { errorMsg = "نام را کامل وارد کنید"; render(); return; }
+          if (H.normalizePhone(form.phone).length < 11) { errorMsg = "شماره موبایل معتبر وارد کنید"; render(); return; }
+        }
+        step++;
+        render();
+      };
+      if (bb) bb.onclick = () => {
+        if (step === 3) {
+          form.fullName = document.getElementById("fName")?.value || form.fullName;
+          form.phone = document.getElementById("fPhone")?.value || form.phone;
+          form.nationalId = document.getElementById("fNid")?.value || form.nationalId;
+          form.notes = document.getElementById("fNotes")?.value || form.notes;
+        }
+        errorMsg = "";
+        step--;
+        render();
+      };
+      if (bs) bs.onclick = () => {
+        const s = services().find((x) => x.id === serviceId);
+        if (!s || !selectedDate || !selectedTime) return;
+        const key = H.toDateKey(selectedDate);
+        if (!H.isDateBookable(selectedDate) || H.getTakenSlots(key).includes(selectedTime)) {
+          alert("این زمان دیگر آزاد نیست.");
+          step = 2; selectedTime = ""; render(); return;
+        }
+        H.createAppointment({
+          patientName: form.fullName.trim(),
+          phone: H.normalizePhone(form.phone),
+          nationalId: form.nationalId.trim() || undefined,
+          serviceId,
+          serviceTitle: s.title,
+          date: selectedDate.toLocaleDateString("fa-IR"),
+          dateKey: key,
+          time: selectedTime,
+          notes: form.notes.trim() || undefined,
+        });
+        H.trackBooking();
+        step = 5;
+        render();
+      };
+    }
+    render();
+  </script>
+</body>
+</html>

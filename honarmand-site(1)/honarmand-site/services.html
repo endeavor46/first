@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>خدمات | هنرمند</title>
+  <meta name="description" content="خدمات آزمایشگاه هنرمند: مشاوره پودیاتری، اسکن سه‌بعدی پا و فیتینگ ارتوز سفارشی" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div id="site-header"></div>
+    <main class="main" id="main"></main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("services");
+    document.getElementById("site-header").innerHTML = H.renderHeader("services");
+    document.getElementById("site-footer").innerHTML = H.renderFooter();
+    H.bindMobileMenu();
+    const c = H.getContent();
+    const list = (c.services || []).filter((s) => s.active);
+    const sp = c.servicesPage || {};
+
+    document.getElementById("main").innerHTML = `
+      <section class="hero" style="padding:2.75rem 0 3rem">
+        <div class="container text-center reveal">
+          <p class="badge" style="margin-bottom:1rem"><span class="badge-dot"></span>خدمات تخصصی</p>
+          <h1 class="section-title" style="color:#fff;margin-bottom:.75rem">${H.escapeHtml(sp.title || "خدمات ما")}</h1>
+          <p class="hero-desc" style="margin:0 auto;text-align:center">${H.escapeHtml(sp.subtitle || "")}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="grid-3">
+            ${list.map((s, i) => `
+              <article class="card service-card reveal">
+                ${s.image ? `<img loading="lazy" src="${s.image}" alt="${H.escapeHtml(s.title)}" width="400" height="250">` : ""}
+                <div class="icon-box">${s.icon || "•"}</div>
+                <div class="text-xs font-semibold" style="color:var(--brand);margin-bottom:.35rem">0${i + 1}</div>
+                <h2 class="font-semibold text-xl" style="margin:0 0 .5rem">${H.escapeHtml(s.title)}</h2>
+                <p class="text-sm text-muted" style="margin:0 0 1rem;flex:1">${H.escapeHtml(s.description)}</p>
+                <div class="flex justify-between items-center" style="border-top:1px solid var(--line-soft);padding-top:1rem">
+                  <span class="text-sm font-semibold">${H.formatPrice(s.price || 0)}</span>
+                  <span class="text-xs text-muted">${s.duration} دقیقه</span>
+                </div>
+                <a href="booking.html" class="btn btn-primary btn-sm w-full mt-4">رزرو این خدمت</a>
+              </article>`).join("") || '<p class="text-muted text-center">خدمتی تعریف نشده است.</p>'}
+          </div>
+          <div class="arang-cta-box reveal">
+            <p>نمی‌دانید کدام خدمت مناسب شماست؟ با مشاوره شروع کنید.</p>
+            <a href="booking.html" class="btn">رزرو نوبت آنلاین</a>
+          </div>
+        </div>
+      </section>`;
+    if (window.HonarmandUI) HonarmandUI.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="color-scheme" content="light" />
+  <title>پنل بیمار | هنرمند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="css/style.css" as="style" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preload" href="js/store.js" as="script" />
+  <style>
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#F9F9F9;color:#111}
+    .page-wrap{min-height:100vh;display:flex;flex-direction:column}
+    .site-header{min-height:3.75rem;background:#fff;border-bottom:1px solid #E5E5E5}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:3.75rem}
+    .hero{background:linear-gradient(#fff,#f0fdfa);padding:2.25rem 0}
+    .hero-media{aspect-ratio:4/3;background:#f0fdfa;border-radius:24px;overflow:hidden}
+    .main{flex:1}
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" /></noscript>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-name font-bold text-xl" id="brandName">هنرمند</a>
+        <div class="flex items-center gap-3">
+          <span class="text-sm" id="patientLabel"></span>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="btnLogout">خروج</button>
+          <a href="index.html" class="text-sm text-muted">بازگشت</a>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+      <div class="patient-shell" id="root"></div>
+    </main>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("patient");
+    const c = H.getContent();
+    document.getElementById("brandName").textContent = c.brand.name;
+
+    function render() {
+      const phone = H.getPatientPhone();
+      const root = document.getElementById("root");
+      const logoutBtn = document.getElementById("btnLogout");
+      const label = document.getElementById("patientLabel");
+
+      if (!phone) {
+        logoutBtn.classList.add("hidden");
+        label.textContent = "";
+        root.innerHTML = `
+          <div class="card patient-login">
+            <div class="text-center mb-6">
+              <div style="font-size:2.5rem;margin-bottom:1rem">📅</div>
+              <h1 class="font-bold text-xl" style="margin:0 0 .5rem">ورود به پنل بیمار</h1>
+              <p class="text-sm text-muted">با شماره موبایلی که نوبت گرفته‌اید وارد شوید</p>
+            </div>
+            <div class="form-group"><label>شماره موبایل</label>
+              <input class="form-control ltr" id="loginPhone" placeholder="09121234567"></div>
+            <p class="text-xs" style="color:#b91c1c;margin-bottom:1rem" id="loginErr"></p>
+            <button type="button" class="btn btn-primary w-full" style="justify-content:center" id="btnLogin">ورود</button>
+            <p class="text-xs text-muted mt-4">دمو: <span class="ltr">09121234567</span> — یا ابتدا از <a href="booking.html" style="color:var(--brand)">رزرو نوبت</a> اقدام کنید.</p>
+          </div>`;
+        document.getElementById("btnLogin").onclick = () => {
+          const p = H.normalizePhone(document.getElementById("loginPhone").value);
+          const apts = H.getByPhone(p);
+          if (p.length < 11) {
+            document.getElementById("loginErr").textContent = "شماره معتبر وارد کنید";
+            return;
+          }
+          if (!apts.length && p !== "09121234567" && p !== "09351234567") {
+            document.getElementById("loginErr").textContent = "نوبتی با این شماره یافت نشد. ابتدا رزرو کنید.";
+            return;
+          }
+          H.setPatientPhone(p);
+          H.trackLogin();
+          render();
+        };
+        return;
+      }
+
+      const apts = H.getByPhone(phone);
+      const name = apts[0]?.patientName || "بیمار";
+      label.textContent = name;
+      logoutBtn.classList.remove("hidden");
+      logoutBtn.onclick = () => {
+        H.clearPatientPhone();
+        render();
+      };
+
+      const upcoming = apts.filter((a) => a.status === "pending" || a.status === "confirmed");
+      const past = apts.filter((a) => ["completed", "cancelled", "no_show"].includes(a.status));
+
+      root.innerHTML = `
+        <nav class="patient-nav">
+          <a href="#" class="active">داشبورد</a>
+          <a href="booking.html">رزرو جدید</a>
+          <a href="index.html">سایت</a>
+        </nav>
+        <h1 class="font-bold text-2xl" style="margin:0 0 .25rem">سلام، ${name.split(" ")[0]} 👋</h1>
+        <p class="text-sm text-muted mb-6">مدیریت نوبت‌های آنلاین شما</p>
+        <h2 class="font-semibold text-lg mb-2">نوبت‌های پیش‌رو</h2>
+        ${
+          !upcoming.length
+            ? `<div class="card text-center text-sm text-muted" style="padding:2rem">نوبت فعالی ندارید.<br><a href="booking.html" style="color:var(--brand)">رزرو نوبت</a></div>`
+            : upcoming
+                .map(
+                  (a) => `<div class="card mb-2" style="padding:1.25rem">
+              <div class="flex justify-between flex-wrap gap-2">
+                <div>
+                  <div class="font-semibold">${a.serviceTitle}</div>
+                  <div class="text-sm text-muted">${a.date} · <span class="ltr">${a.time}</span></div>
+                </div>
+                ${H.statusBadge(a.status)}
+              </div>
+              ${
+                a.status === "pending" || a.status === "confirmed"
+                  ? `<div class="mt-4" style="border-top:1px solid var(--line);padding-top:.75rem">
+                      <button type="button" class="text-xs btn-cancel" data-id="${a.id}" style="background:none;border:none;color:#b91c1c;cursor:pointer;font-weight:500">لغو نوبت</button>
+                    </div>`
+                  : ""
+              }
+            </div>`
+                )
+                .join("")
+        }
+        ${
+          past.length
+            ? `<h2 class="font-semibold text-lg mb-2 mt-6">سابقه</h2>
+          <div class="card" style="overflow:hidden">
+            ${past
+              .map(
+                (a) => `<div class="flex justify-between items-center" style="padding:1rem;border-bottom:1px solid var(--line)">
+                <div><div class="text-sm font-medium">${a.serviceTitle}</div>
+                <div class="text-xs text-muted">${a.date} · ${a.time}</div></div>
+                ${H.statusBadge(a.status)}
+              </div>`
+              )
+              .join("")}
+          </div>`
+            : ""
+        }`;
+
+      root.querySelectorAll(".btn-cancel").forEach((btn) => {
+        btn.onclick = () => {
+          if (confirm("لغو این نوبت؟")) {
+            H.updateAppointmentStatus(btn.dataset.id, "cancelled");
+            render();
+          }
+        };
+      });
+    }
+    render();
+  </script>
+</body>
+</html>

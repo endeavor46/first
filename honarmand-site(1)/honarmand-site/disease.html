@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>بیماری‌های پا | هنرمند</title>
+  <meta name="description" content="راهنمای تخصصی بیماری‌های پا: علائم، رویکرد درمانی و نقش ارتوز" />
+  <link rel="canonical" href="" id="canonicalLink" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="هنرمند" />
+  <meta property="og:title" content="بیماری‌های پا | هنرمند" id="ogTitle" />
+  <meta property="og:description" content="راهنمای تخصصی بیماری‌های پا" id="ogDesc" />
+  <meta property="og:url" content="" id="ogUrl" />
+  <meta property="og:image" content="" id="ogImage" />
+  <script type="application/ld+json" id="ldJson">{}</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div id="site-header"></div>
+    <main class="main section"><div class="container" id="root"></div></main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("disease");
+    document.getElementById("site-header").innerHTML = H.renderHeader("diseases");
+    document.getElementById("site-footer").innerHTML = H.renderFooter();
+    H.bindMobileMenu();
+    if (window.HonarmandUI) HonarmandUI.init();
+    const brand = (H.getContent().brand || {}).name || "هنرمند";
+    const id = new URLSearchParams(location.search).get("id");
+    const d = id ? H.getDisease(id) : null;
+    const all = H.getDiseases();
+    const root = document.getElementById("root");
+
+    function setMeta(o) {
+      document.title = o.title;
+      const m = document.querySelector('meta[name="description"]');
+      if (m) m.content = o.description;
+      ["canonicalLink", "ogUrl"].forEach((i) => {
+        const el = document.getElementById(i);
+        if (el) el.setAttribute(i === "canonicalLink" ? "href" : "content", o.url || location.href);
+      });
+      const ot = document.getElementById("ogTitle"); if (ot) ot.content = o.title;
+      const od = document.getElementById("ogDesc"); if (od) od.content = o.description;
+      const oi = document.getElementById("ogImage"); if (oi && o.image) oi.content = o.image;
+      const ld = document.getElementById("ldJson");
+      if (ld && o.jsonLd) ld.textContent = JSON.stringify(o.jsonLd);
+    }
+
+    if (!d) {
+      setMeta({
+        title: "بیماری‌های پا | راهنمای تخصصی | " + brand,
+        description: "آشنایی با کف پای صاف، خار پاشنه، فاشیا، هالوکس والگوس و پای دیابتی",
+        url: location.href.split("?")[0],
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "بیماری‌های پا",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: all.map((x, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: x.title,
+              url: location.pathname + "?id=" + x.id,
+            })),
+          },
+        },
+      });
+      root.innerHTML = `
+        <header class="text-center mb-6">
+          <p class="section-sub">دانشنامه بالینی</p>
+          <h1 class="section-title">بیماری‌های پا</h1>
+          <p class="text-muted" style="max-width:32rem;margin:.5rem auto 0">علائم شایع، رویکرد درمانی و نقش کفی و ارتوز در هر عارضه</p>
+        </header>
+        <div class="grid-2" style="gap:1.25rem">
+          ${all.map((x, i) => `
+            <a class="arang-card" href="disease.html?id=${encodeURIComponent(x.id)}">
+              <div class="arang-card-media">
+                ${x.image
+                  ? `<img loading="lazy" src="${x.image}" alt="${H.escapeHtml(x.title)}" width="640" height="400">`
+                  : `<div class="model-placeholder" style="min-height:160px;height:100%">0${i + 1}</div>`}
+              </div>
+              <div class="arang-card-body">
+                <div class="arang-num">0${i + 1}</div>
+                <h2 class="font-semibold">${H.escapeHtml(x.title)}</h2>
+                <p>${H.escapeHtml(x.summary || "")}</p>
+                ${(x.symptoms || []).length ? `<div class="arang-tags">${x.symptoms.slice(0, 3).map(s => `<span class="arang-tag">${H.escapeHtml(s)}</span>`).join("")}</div>` : ""}
+              </div>
+            </a>`).join("")}
+        </div>
+        <div class="arang-cta-box">
+          <p>برای ارزیابی تخصصی پا نوبت بگیرید</p>
+          <a href="booking.html" class="btn">رزرو نوبت آنلاین</a>
+        </div>`;
+    } else {
+      const desc = (d.summary || d.body || d.title).replace(/\s+/g, " ").slice(0, 160);
+      setMeta({
+        title: d.title + " | علائم و درمان | " + brand,
+        description: desc,
+        url: location.href,
+        image: d.image || "",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "MedicalCondition",
+          name: d.title,
+          description: d.summary || d.body,
+          signOrSymptom: (d.symptoms || []).map((s) => ({ "@type": "MedicalSignOrSymptom", name: s })),
+          possibleTreatment: (d.treatments || []).map((t) => ({ "@type": "MedicalTherapy", name: t })),
+        },
+      });
+      const related = all.filter((x) => x.id !== d.id).slice(0, 2);
+      const idx = all.findIndex((x) => x.id === d.id);
+      root.innerHTML = `
+        <nav class="text-sm text-muted mb-4">
+          <a href="index.html" style="color:var(--brand)">خانه</a> /
+          <a href="disease.html" style="color:var(--brand)">بیماری‌های پا</a> /
+          <span>${H.escapeHtml(d.title)}</span>
+        </nav>
+        <div class="arang-detail">
+          <div>
+            ${d.image
+              ? `<div class="card" style="overflow:hidden;border-radius:20px"><img src="${d.image}" alt="${H.escapeHtml(d.title)}" width="800" height="600" loading="eager" style="width:100%;aspect-ratio:4/3;object-fit:cover"></div>`
+              : `<div class="arang-hero" style="min-height:280px"><div class="arang-hero-overlay"><div class="arang-num" style="background:rgba(255,255,255,.2);color:#fff">0${idx + 1}</div><h1>${H.escapeHtml(d.title)}</h1><p>${H.escapeHtml(d.summary || "")}</p></div></div>`}
+          </div>
+          <div>
+            <p class="section-sub">بیماری‌های پا</p>
+            <h1 class="section-title" style="margin-bottom:.75rem">${H.escapeHtml(d.title)}</h1>
+            <p class="arang-lead">${H.escapeHtml(d.summary || "")}</p>
+            ${(d.symptoms || []).length ? `
+              <p class="text-sm font-semibold mb-2">علائم شایع</p>
+              <div class="arang-features">${d.symptoms.map((s, i) => `<div class="arang-feature"><span>0${i + 1}</span>${H.escapeHtml(s)}</div>`).join("")}</div>` : ""}
+            ${(d.treatments || []).length ? `
+              <p class="text-sm font-semibold mb-2 mt-4">رویکرد درمانی</p>
+              <div class="arang-features">${d.treatments.map((s, i) => `<div class="arang-feature"><span>0${i + 1}</span>${H.escapeHtml(s)}</div>`).join("")}</div>` : ""}
+            <div class="arang-body card mt-4" style="padding:1.25rem">${H.escapeHtml(d.body || "").replace(/\n/g, "<br>")}</div>
+            <div class="flex flex-wrap gap-2 mt-6">
+              <a href="booking.html" class="btn btn-primary">رزرو نوبت ارزیابی</a>
+              <a href="articles.html?q=${encodeURIComponent((d.title || "").split(/\s+/)[0] || "")}" class="btn btn-secondary">مقالات مرتبط</a>
+            </div>
+          </div>
+        </div>
+        ${related.length ? `
+        <section class="mt-8">
+          <h2 class="font-semibold text-xl mb-4">بیماری‌های مرتبط</h2>
+          <div class="grid-2">
+            ${related.map((x) => `
+              <a class="arang-card" href="disease.html?id=${encodeURIComponent(x.id)}">
+                <div class="arang-card-media">${x.image ? `<img loading="lazy" src="${x.image}" alt="${H.escapeHtml(x.title)}">` : `<div class="model-placeholder" style="min-height:120px"></div>`}</div>
+                <div class="arang-card-body"><h3 class="font-semibold">${H.escapeHtml(x.title)}</h3><p>${H.escapeHtml(x.summary || "")}</p></div>
+              </a>`).join("")}
+          </div>
+        </section>` : ""}`;
+    }
+  </script>
+</body>
+</html>

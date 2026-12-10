@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>محصولات | هنرمند</title>
+  <meta name="description" content="کفی طبی سفارشی، ارتوز مچ، کفی ورزشی و پدهای طبی — محصولات آزمایشگاه هنرمند" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" media="print" onload="this.media='all'" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div id="site-header"></div>
+    <main class="main section"><div class="container" id="root"></div></main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("product");
+    document.getElementById("site-header").innerHTML = H.renderHeader("products");
+    document.getElementById("site-footer").innerHTML = H.renderFooter();
+    H.bindMobileMenu();
+    if (window.HonarmandUI) HonarmandUI.init();
+    const id = new URLSearchParams(location.search).get("id");
+    const p = id ? H.getProduct(id) : null;
+    const list = H.getProducts();
+    const root = document.getElementById("root");
+
+    if (!p) {
+      document.title = "محصولات | کفی طبی و ارتوز | هنرمند";
+      root.innerHTML = `
+        <header class="text-center mb-6">
+          <p class="section-sub">محصولات این مجموعه</p>
+          <h1 class="section-title">کفی و ارتوز تخصصی</h1>
+          <p class="text-muted" style="max-width:32rem;margin:.5rem auto 0">طراحی اختصاصی بر اساس اسکن پا — از کفی روزمره تا ارتوزهای درمانی</p>
+        </header>
+        <div class="grid-2" style="gap:1.25rem">
+          ${list.map((x, i) => `
+            <a class="arang-card" href="product.html?id=${encodeURIComponent(x.id)}">
+              <div class="arang-card-media">
+                ${x.image
+                  ? `<img loading="lazy" decoding="async" src="${x.image}" alt="${H.escapeHtml(x.title)}" width="640" height="400">`
+                  : `<div class="model-placeholder" style="height:100%;min-height:160px">0${i + 1}</div>`}
+              </div>
+              <div class="arang-card-body">
+                <div class="arang-num">0${i + 1}</div>
+                <h2 class="font-semibold">${H.escapeHtml(x.title)}</h2>
+                <p>${H.escapeHtml(x.summary || "")}</p>
+                ${(x.features || []).length ? `<div class="arang-tags">${x.features.slice(0, 3).map(f => `<span class="arang-tag">${H.escapeHtml(f)}</span>`).join("")}</div>` : ""}
+              </div>
+            </a>`).join("")}
+        </div>
+        <div class="arang-cta-box">
+          <p>برای ساخت محصول سفارشی، نوبت اسکن یا مشاوره رزرو کنید</p>
+          <a href="booking.html" class="btn">رزرو نوبت آنلاین</a>
+        </div>`;
+    } else {
+      document.title = p.title + " | هنرمند";
+      const idx = list.findIndex(x => x.id === p.id);
+      const others = list.filter(x => x.id !== p.id).slice(0, 2);
+      root.innerHTML = `
+        <nav class="text-sm text-muted mb-4">
+          <a href="index.html" style="color:var(--brand)">خانه</a> /
+          <a href="product.html" style="color:var(--brand)">محصولات</a> /
+          <span>${H.escapeHtml(p.title)}</span>
+        </nav>
+        <div class="arang-detail">
+          <div>
+            ${p.image
+              ? `<div class="card" style="overflow:hidden;border-radius:20px"><img src="${p.image}" alt="${H.escapeHtml(p.title)}" width="800" height="600" loading="eager" style="width:100%;aspect-ratio:4/3;object-fit:cover"></div>`
+              : `<div class="arang-hero" style="min-height:280px"><div class="arang-hero-overlay"><div class="arang-num" style="background:rgba(255,255,255,.2);color:#fff">0${idx + 1}</div><h1>${H.escapeHtml(p.title)}</h1></div></div>`}
+          </div>
+          <div>
+            <p class="section-sub">محصول تخصصی</p>
+            <h1 class="section-title" style="margin-bottom:.75rem">${H.escapeHtml(p.title)}</h1>
+            <p class="arang-lead">${H.escapeHtml(p.summary || "")}</p>
+            ${(p.features || []).length ? `<div class="arang-features">${p.features.map((f, i) => `<div class="arang-feature"><span>0${i + 1}</span>${H.escapeHtml(f)}</div>`).join("")}</div>` : ""}
+            <div class="arang-body card" style="padding:1.25rem">${H.escapeHtml(p.body || "").replace(/\n/g, "<br>")}</div>
+            <div class="flex flex-wrap gap-2 mt-6">
+              <a href="booking.html" class="btn btn-primary">رزرو برای ساخت / فیتینگ</a>
+              <a href="product.html" class="btn btn-secondary">سایر محصولات</a>
+            </div>
+          </div>
+        </div>
+        ${others.length ? `
+        <section class="mt-8">
+          <h2 class="font-semibold text-xl mb-4">محصولات مرتبط</h2>
+          <div class="grid-2">
+            ${others.map((x, i) => `
+              <a class="arang-card" href="product.html?id=${encodeURIComponent(x.id)}">
+                <div class="arang-card-media">${x.image ? `<img loading="lazy" src="${x.image}" alt="${H.escapeHtml(x.title)}">` : `<div class="model-placeholder" style="min-height:120px"></div>`}</div>
+                <div class="arang-card-body"><h3 class="font-semibold">${H.escapeHtml(x.title)}</h3><p>${H.escapeHtml(x.summary || "")}</p></div>
+              </a>`).join("")}
+          </div>
+        </section>` : ""}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>تماس با ما | هنرمند</title>
+  <meta name="description" content="راه‌های ارتباطی با آزمایشگاه ارتوز هنرمند" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div id="site-header"></div>
+    <main class="main" id="main"></main>
+    <div id="site-footer"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const H = Honarmand;
+    H.trackPageView("contact");
+    document.getElementById("site-header").innerHTML = H.renderHeader("contact");
+    document.getElementById("site-footer").innerHTML = H.renderFooter();
+    H.bindMobileMenu();
+    const c = H.getContent();
+    const ct = c.contact || {};
+    const page = c.contactPage || {};
+
+    document.getElementById("main").innerHTML = `
+      <section class="hero" style="padding:2.75rem 0 3rem">
+        <div class="container text-center reveal">
+          <p class="section-sub" style="color:#5eead4">ارتباط</p>
+          <h1 class="section-title" style="color:#fff">${H.escapeHtml(page.title || "تماس با ما")}</h1>
+          <p class="hero-desc" style="margin:.5rem auto 0;text-align:center">${H.escapeHtml(page.subtitle || "")}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="grid-2" style="gap:1.5rem;align-items:start">
+            <div class="card reveal" style="padding:1.75rem">
+              <h2 class="font-semibold text-xl" style="margin:0 0 1.25rem">اطلاعات تماس</h2>
+              <div style="display:grid;gap:1.15rem">
+                <div>
+                  <div class="text-xs font-semibold" style="color:var(--brand);margin-bottom:.25rem">آدرس</div>
+                  <div class="font-medium">${H.escapeHtml(ct.address || "")}</div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold" style="color:var(--brand);margin-bottom:.25rem">تلفن</div>
+                  <div class="font-medium ltr" style="text-align:right">${H.escapeHtml(ct.phone || "")}</div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold" style="color:var(--brand);margin-bottom:.25rem">ایمیل</div>
+                  <div class="font-medium ltr" style="text-align:right">${H.escapeHtml(ct.email || "")}</div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold" style="color:var(--brand);margin-bottom:.25rem">ساعات کاری</div>
+                  <div class="font-medium">${H.escapeHtml(ct.workHours || "")}</div>
+                </div>
+              </div>
+            </div>
+            <div class="card reveal" style="padding:1.75rem">
+              <h2 class="font-semibold text-xl" style="margin:0 0 1rem">پیام سریع</h2>
+              <p class="text-sm text-muted mb-4">برای رزرو نوبت از سامانه آنلاین استفاده کنید؛ برای سوالات عمومی می‌توانید تماس بگیرید.</p>
+              <a href="booking.html" class="btn btn-primary w-full mb-2">رزرو نوبت آنلاین</a>
+              <a href="faq.html" class="btn btn-secondary w-full">سوالات متداول</a>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    if (window.HonarmandUI) HonarmandUI.init();
+  </script>
+</body>
+</html>
