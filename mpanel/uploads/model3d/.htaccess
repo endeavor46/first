@@ -1,0 +1,5 @@
+# Prevent PHP execution in model storage; model files remain fetchable by the browser viewer.
+Options -Indexes
+<FilesMatch "\\.(php|phtml|phar)$">
+  Require all denied
+</FilesMatch>
