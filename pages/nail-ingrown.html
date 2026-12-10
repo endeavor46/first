@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>فرورفتگی ناخن | کلینیک تخصصی آرنگ</title>
+    <meta name="description" content="فرورفتگی ناخن (Ingrown Toenail) چیست، چه علل و علائمی دارد و چگونه با درمان‌های تخصصی، مراقبت‌های بهداشتی و کفی طبی بهبود می‌یابد؟ راهنمای کامل کلینیک آرنگ.">
+    <link rel="canonical" href="https://aranginsole.ir/nail-ingrown.html">
+    <link rel="icon" type="image/png" href="../images/logo.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="all1.css?v=20261122">
+
+    <style>
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+        @keyframes slide-in-left {
+            0% { opacity: 0; transform: translateX(40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slide-in-right {
+            0% { opacity: 0; transform: translateX(-40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .ni-hero {
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 80px;
+        }
+        .ni-hero .page-hero {
+            padding-bottom: 100px;
+            background: linear-gradient(145deg, #1f4a70, #102a45);
+            animation: gradient-shift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        .ni-hero .page-hero-inner h1 {
+            animation: slide-in-left 0.8s ease forwards;
+        }
+        .ni-hero .page-hero-inner p {
+            animation: slide-in-right 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+        .ni-hero .page-hero-inner .btn-primary {
+            animation: pulse-soft 2.5s ease-in-out infinite;
+        }
+
+        .ni-hero .wave-divider {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 2;
+        }
+        .ni-hero .wave-divider svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            fill: #f1f5f9;
+        }
+
+        .ni-hero .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+        .ni-hero .bg-circle.c1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -80px;
+            animation-delay: 0s;
+        }
+        .ni-hero .bg-circle.c2 {
+            width: 200px;
+            height: 200px;
+            bottom: 50px;
+            left: 20px;
+            animation-delay: 1.2s;
+        }
+        .ni-hero .bg-circle.c3 {
+            width: 120px;
+            height: 120px;
+            top: 40%;
+            right: 60%;
+            animation-delay: 2.4s;
+        }
+
+        .feature-card-ni {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 20px 60px 20px 60px;
+            padding: 34px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(35, 77, 120, 0.08);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px) scale(0.96);
+        }
+        .feature-card-ni.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .feature-card-ni:nth-child(1) { transition-delay: 0.1s; }
+        .feature-card-ni:nth-child(2) { transition-delay: 0.2s; }
+        .feature-card-ni:nth-child(3) { transition-delay: 0.3s; }
+
+        .feature-card-ni::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            border-radius: 0 0 0 60px;
+            background: linear-gradient(135deg, rgba(44, 159, 104, 0.08), transparent);
+            pointer-events: none;
+            transition: 0.4s ease;
+        }
+        .feature-card-ni:hover::after {
+            width: 120px;
+            height: 120px;
+            border-radius: 0 0 0 120px;
+            background: linear-gradient(135deg, rgba(44, 159, 104, 0.12), transparent);
+        }
+        .feature-card-ni:hover {
+            transform: translateY(-12px) scale(1.01) rotate(-0.5deg);
+            box-shadow: 0 25px 55px rgba(35, 77, 120, 0.15);
+            border-color: rgba(44, 159, 104, 0.25);
+        }
+        .feature-card-ni .icon-wrap {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px 40px 18px 40px;
+            background: linear-gradient(145deg, rgba(44, 159, 104, 0.12), rgba(35, 77, 120, 0.06));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: #234d78;
+            transition: all 0.5s ease;
+        }
+        .feature-card-ni:hover .icon-wrap {
+            background: linear-gradient(145deg, #2c9f68, #234d78);
+            color: #fff;
+            transform: scale(1.08) rotate(-5deg) translateY(-4px);
+            box-shadow: 0 12px 30px rgba(44, 159, 104, 0.25);
+        }
+        .feature-card-ni .icon-wrap svg {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.5s ease;
+        }
+        .feature-card-ni:hover .icon-wrap svg {
+            transform: rotate(10deg) scale(1.1);
+        }
+        .feature-card-ni h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #12233a;
+            margin-bottom: 10px;
+        }
+        .feature-card-ni p {
+            color: #4a6382;
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+
+        .gallery-mixed img {
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+        }
+        .gallery-mixed img:hover {
+            transform: scale(1.04) rotate(-1deg);
+            box-shadow: 0 20px 45px rgba(35, 77, 120, 0.2);
+            z-index: 2;
+            position: relative;
+        }
+
+        .diagnosis-section {
+            position: relative;
+            background: linear-gradient(180deg, transparent 0%, rgba(44, 159, 104, 0.04) 20%, rgba(35, 77, 120, 0.03) 80%, transparent 100%);
+            border-radius: 32px;
+            padding: 40px 30px;
+            border: 1px solid rgba(35, 77, 120, 0.06);
+        }
+
+        .cta-wavy {
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+            background: linear-gradient(145deg, #1f4a70, #102a45);
+            padding: 55px 40px;
+            text-align: center;
+            color: #fff;
+            animation: gradient-shift 10s ease infinite;
+            background-size: 200% 200%;
+        }
+        .cta-wavy::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C300,80 600,40 900,60 C1050,70 1150,50 1200,40 L1200,0 L0,0 Z' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") repeat-x bottom;
+            background-size: 1200px 80px;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .cta-wavy h2 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-wavy p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-wavy .cta-btn-white {
+            display: inline-block;
+            background: #fff;
+            color: #102a45;
+            text-decoration: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.02rem;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+        .cta-wavy .cta-btn-white:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .diagnosis-icon-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .diagnosis-icon-row .d-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #0d4a4a;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+        .diagnosis-icon-row .d-icon:hover {
+            transform: translateY(-4px) scale(1.04);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 25px rgba(35, 77, 120, 0.1);
+            border-color: rgba(44, 159, 104, 0.3);
+        }
+        .diagnosis-icon-row .d-icon svg {
+            width: 20px;
+            height: 20px;
+            color: #2c9f68;
+            transition: transform 0.4s ease;
+        }
+        .diagnosis-icon-row .d-icon:hover svg {
+            transform: rotate(15deg) scale(1.15);
+        }
+
+        .golden-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .golden-tips .tip-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 18px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+        .golden-tips .tip-item.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .golden-tips .tip-item:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(35, 77, 120, 0.1);
+            border-color: rgba(44, 159, 104, 0.25);
+        }
+        .golden-tips .tip-item .tip-icon {
+            display: block;
+            margin-bottom: 8px;
+            color: #234d78;
+            transition: transform 0.5s ease;
+        }
+        .golden-tips .tip-item:hover .tip-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+        .golden-tips .tip-item .tip-icon svg {
+            width: 32px;
+            height: 32px;
+            color: #234d78;
+        }
+        .golden-tips .tip-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #12233a;
+            margin-bottom: 4px;
+        }
+        .golden-tips .tip-item p {
+            font-size: 0.85rem;
+            color: #4a6382;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .ni-hero .wave-divider {
+                height: 40px;
+            }
+            .feature-card-ni {
+                border-radius: 16px 40px 16px 40px;
+                padding: 24px 18px;
+            }
+            .cta-wavy {
+                padding: 40px 20px;
+            }
+            .diagnosis-icon-row .d-icon {
+                font-size: 0.8rem;
+                padding: 6px 14px;
+            }
+            .golden-tips {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .golden-tips {
+                grid-template-columns: 1fr;
+            }
+            .ni-hero .page-hero {
+                padding-bottom: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <button class="hamburger" id="hamburgerBtn" aria-label="باز و بسته کردن منو" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <a href="../index.html">
+        <img id="logo" src="../images/logo.jpeg" alt="لوگوی کلینیک تخصصی آرنگ" width="70" height="70" />
+    </a>
+
+<script src="layout.js?v=20261122" data-part="nav"></script>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+</header>
+
+<main>
+
+    <section class="ni-hero">
+        <div class="page-hero" style="position: relative; z-index: 1;">
+
+            <div class="bg-circle c1"></div>
+            <div class="bg-circle c2"></div>
+            <div class="bg-circle c3"></div>
+
+            <div class="page-hero-inner" style="position: relative; z-index: 1;">
+                <span class="eyebrow">بیماری‌های پا / مشکلات انگشتان / فرورفتگی ناخن</span>
+                <h1>فرورفتگی ناخن</h1>
+                <p>فرورفتگی ناخن یا رشد ناخن درون گوشت (Onychocryptosis) یکی از شایع‌ترین مشکلات ناخن پا است که در آن لبه‌ی ناخن به‌جای رشد به سمت خارج، به داخل بافت نرم اطراف ناخن فرو می‌رود. این عارضه معمولاً در ناخن شست پا رخ می‌دهد و می‌تواند با درد، قرمزی، تورم و حتی عفونت همراه باشد. تشخیص زودهنگام و درمان مناسب، کلید بهبود سریع و جلوگیری از عوارض جدی‌تر است.</p>
+                <div style="margin-top: 28px;">
+                    <a href="contactus.html" class="btn-primary">دریافت مشاوره رایگان</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+                <path d="M0,40 C200,90 400,20 600,60 C800,100 1000,30 1200,50 L1200,100 L0,100 Z"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="content-block reveal">
+            <h2>فرورفتگی ناخن چیست و چرا ایجاد می‌شود؟</h2>
+            <p>فرورفتگی ناخن (Ingrown Toenail) به وضعیتی گفته می‌شود که در آن لبه‌ی ناخن پا، به‌جای رشد صاف و مستقیم به سمت جلو، به سمت داخل پوست اطراف ناخن رشد می‌کند و به بافت نرم نفوذ می‌کند. این عارضه معمولاً در ناخن شست پا رخ می‌دهد و با درد، قرمزی، تورم و در موارد شدید، عفونت و ترشح چرک همراه است.</p>
+            <p>فرورفتگی ناخن می‌تواند در هر سنی رخ دهد، اما در نوجوانان و جوانان که فعالیت بدنی بیشتری دارند و ناخن‌هایشان را کوتاه می‌کنند، شایع‌تر است. همچنین افراد دیابتی و کسانی که گردش خون ضعیفی دارند، در معرض خطر بیشتری برای عوارض این عارضه هستند.</p>
+        </div>
+    </section>
+
+    <section class="about-section" style="padding-top: 0;">
+        <div class="media-banner reveal">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_7qFR9CnT6dJf2yThnQxKppnqBfZ5L9t-LgKvXQcfBQ&s=10" alt="فرورفتگی ناخن و رشد ناخن درون گوشت" loading="lazy">
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">علل و عوامل</span>
+            <h2>چه عواملی باعث فرورفتگی ناخن می‌شوند؟</h2>
+            <p>فرورفتگی ناخن معمولاً نتیجه‌ی ترکیبی از عوامل رفتاری، مکانیکی و آناتومیک است.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card-ni reveal">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <h3>کوتاه کردن نادرست ناخن</h3>
+                <p>شایع‌ترین علت فرورفتگی ناخن، کوتاه کردن ناخن به‌صورت گرد یا خیلی کوتاه است که باعث می‌شود لبه‌ی ناخن به داخل پوست نفوذ کند. ناخن باید به‌صورت صاف و مستقیم کوتاه شود.</p>
+            </div>
+            <div class="feature-card-ni reveal">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>کفش‌های تنگ و نامناسب</h3>
+                <p>پوشیدن کفش‌های با پنجه‌ی تنگ و پاشنه‌ی بلند، انگشتان را فشرده کرده و می‌تواند باعث رشد غیرطبیعی ناخن و فشار به لبه‌های آن شود.</p>
+            </div>
+            <div class="feature-card-ni reveal">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c4 8 12 8 16 0"/></svg>
+                </div>
+                <h3>عوامل ارثی و ساختاری</h3>
+                <p>شکل ذاتی ناخن (ناخن‌های خمیده یا پهن)، ضربه‌های مکرر به انگشتان، و تعریق زیاد پا می‌توانند زمینه‌ساز فرورفتگی ناخن شوند.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">درجات بیماری</span>
+            <h2>فرورفتگی ناخن در چند درجه دسته‌بندی می‌شود؟</h2>
+            <p>شدت این عارضه بر اساس میزان نفوذ ناخن به بافت نرم و وجود عفونت تعیین می‌شود.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card-ni reveal">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                </div>
+                <h3>درجه ۱ (خفیف)</h3>
+                <p>قرمزی و تورم خفیف در لبه‌ی ناخن، درد جزئی، بدون عفونت یا ترشح. معمولاً با مراقبت‌های بهداشتی و اصلاح روش کوتاه کردن ناخن قابل کنترل است.</p>
+            </div>
+            <div class="feature-card-ni reveal">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                </div>
+                <h3>درجه ۲ (متوسط)</h3>
+                <p>افزایش درد، تورم و قرمزی، وجود ترشح یا چرک (عفونت موضعی)، رشد بافت اضافی (گرانولاسیون) در اطراف ناخن. نیاز به مداخله‌ی تخصصی و مراقبت پزشکی دارد.</p>
+            </div>
+            <div class="feature-card-ni reveal">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                </div>
+                <h3>درجه ۳ (شدید)</h3>
+                <p>درد شدید و مداوم، التهاب گسترده، عفونت با ترشح چرکی فراوان، رشد بیش از حد بافت گرانولاسیون، و تغییر شکل ناخن. نیاز به درمان تخصصی فوری و گاهی جراحی دارد.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">نشانه‌ها</span>
+            <h2>علائم و نشانه‌های فرورفتگی ناخن</h2>
+        </div>
+
+        <ul class="check-list reveal">
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                درد و حساسیت در یک یا هر دو لبه‌ی ناخن (به‌ویژه هنگام فشار یا پوشیدن کفش)
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                قرمزی، تورم و التهاب در پوست اطراف ناخن
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                وجود ترشح یا چرک از اطراف ناخن (نشانه‌ی عفونت)
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                رشد بافت اضافی (بافت گرانولاسیون) در اطراف ناخن
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                دشواری در راه‌رفتن یا پوشیدن کفش به‌علت درد
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                در موارد پیشرفته، بوی نامطبوع ناشی از عفونت
+            </li>
+        </ul>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">تصاویر بالینی</span>
+            <h2>نمای بالینی فرورفتگی ناخن</h2>
+        </div>
+
+        <div class="gallery-mixed reveal">
+            <img class="g-large" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz8xH6BrnCDsC5T7Z_Z3Dy_ItisYLuoE_T20ljGsNCDQ&s=10" alt="نمای فرورفتگی ناخن شست پا" loading="lazy">
+            <img class="g-tall" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpIq59KJ7rQywKB5trqS85CG9LR0Q-4wUutdOqh82Chw&s=10" alt="قرمزی و تورم اطراف ناخن" loading="lazy">
+            <img class="g-small" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3ETdImQZwbzQTOkPCG4sH6P9Qe2Yv4vGsPlt18uGYOA&s=10" alt="محافظ سیلیکونی ناخن" loading="lazy">
+            <img class="g-small" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOdMC65FmX9xVwQ__F_HWUbtPZLVZ6bQruBHyV41OaBQ&s=10" alt="وسایل اصلاح فرورفتگی ناخن" loading="lazy">
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">تشخیص و درمان</span>
+            <h2>چگونه فرورفتگی ناخن تشخیص داده و درمان می‌شود؟</h2>
+            <p>درمان فرورفتگی ناخن بستگی به درجه‌ی بیماری دارد و از مراقبت‌های خانگی تا مداخلات تخصصی را شامل می‌شود.</p>
+        </div>
+
+        <div class="diagnosis-section reveal">
+
+            <div class="diagnosis-icon-row">
+                <span class="d-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+                    معاینه بالینی
+                </span>
+                <span class="d-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="12" cy="12" r="2"/></svg>
+                    ارزیابی عفونت
+                </span>
+                <span class="d-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    اصلاح ناخن
+                </span>
+                <span class="d-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c4 8 12 8 16 0"/></svg>
+                    پیشگیری
+                </span>
+            </div>
+
+            <div class="process-steps">
+
+                <div class="process-step reveal">
+                    <div class="process-step-image">
+                        <img class="ratio-square" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1F8W8_lLeRmvuf44Woh5jqAavmNYCcG4bsFhDruMVLw&s=10" alt="معاینه بالینی" loading="lazy">
+                    </div>
+                    <div class="process-step-text">
+                        <span class="step-badge">مرحله ۱</span>
+                        <h3>تشخیص و ارزیابی</h3>
+                        <p>کارشناس با بررسی ظاهر ناخن، میزان قرمزی، تورم، وجود ترشح یا عفونت و بررسی سابقه‌ی بیمار، درجه‌ی بیماری را تعیین می‌کند.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="process-step-image">
+                        <img class="ratio-wide" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzE4W0g1cchI5gdePS25bdJ7kAS14zNY8IvwHxKh2VbA&s=10" alt="مراقبت و اصلاح ناخن" loading="lazy">
+                    </div>
+                    <div class="process-step-text">
+                        <span class="step-badge">مرحله ۲</span>
+                        <h3>مراقبت و اصلاح ناخن</h3>
+                        <p>در موارد خفیف، اصلاح روش کوتاه کردن ناخن (کوتاه کردن مستقیم)، خیساندن پا در آب گرم و استفاده از پنبه برای جدا کردن ناخن از پوست، می‌تواند مؤثر باشد. استفاده از کفی طبی و کفش‌های پهن نیز توصیه می‌شود.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="process-step-image">
+                        <img class="ratio-tall" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJysNfGPfZ8uPEp-DtsqIDBxobhXD1lHdTqNl8a9RTyA&s=10" alt="درمان تخصصی و برش ناخن" loading="lazy">
+                    </div>
+                    <div class="process-step-text">
+                        <span class="step-badge">مرحله ۳</span>
+                        <h3>درمان تخصصی</h3>
+                        <p>در موارد متوسط تا شدید، کارشناس با استفاده از ابزارهای مخصوص، بخش فرو رفته‌ی ناخن را برش می‌دهد و در صورت عفونت، درمان آنتی‌بیوتیکی تجویز می‌شود. در موارد پیشرفته، ممکن است نیاز به برداشتن بخشی از ناخن باشد.</p>
+                    </div>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="process-step-image">
+                        <img class="ratio-classic" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn8S3dx2mWMS0p7T5EXNLG_q1pSO8uVSJJ7jP8Cq9w_A&s=10" alt="پیگیری و پیشگیری" loading="lazy">
+                    </div>
+                    <div class="process-step-text">
+                        <span class="step-badge">مرحله ۴</span>
+                        <h3>پیگیری و پیشگیری از عود</h3>
+                        <p>آموزش روش صحیح کوتاه کردن ناخن، استفاده از کفش مناسب و بررسی دوره‌ای، از بازگشت مجدد عارضه جلوگیری می‌کند. در بیماران دیابتی، پیگیری منظم اهمیت ویژه‌ای دارد.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">نکات طلایی</span>
+            <h2>چند راهکار ساده برای پیشگیری و کاهش علائم</h2>
+            <p>با رعایت این نکات می‌توانید از ایجاد فرورفتگی ناخن جلوگیری کنید یا علائم آن را کاهش دهید.</p>
+        </div>
+
+        <div class="golden-tips">
+            <div class="tip-item reveal">
+                <span class="tip-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <h4>کوتاه کردن صحیح ناخن</h4>
+                <p>ناخن را به‌صورت صاف و مستقیم کوتاه کنید و لبه‌های آن را گرد نکنید. از کوتاه کردن بیش از حد خودداری کنید.</p>
+            </div>
+            <div class="tip-item reveal">
+                <span class="tip-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </span>
+                <h4>کفش مناسب</h4>
+                <p>از کفش‌های با پنجه‌ی پهن و فضای کافی برای انگشتان استفاده کنید. از کفش‌های تنگ و پاشنه‌بلند خودداری کنید.</p>
+            </div>
+            <div class="tip-item reveal">
+                <span class="tip-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                </span>
+                <h4>خیساندن در آب گرم</h4>
+                <p>در صورت بروز علائم اولیه، پا را در آب گرم و نمک به‌مدت ۱۰-۱۵ دقیقه خیس کنید تا التهاب کاهش یابد.</p>
+            </div>
+            <div class="tip-item reveal">
+                <span class="tip-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5Z"/></svg>
+                </span>
+                <h4>مراقبت ویژه در دیابت</h4>
+                <p>افراد دیابتی باید پاهای خود را روزانه بررسی کرده و در صورت مشاهده‌ی هرگونه قرمزی یا زخم، سریعاً به پزشک مراجعه کنند.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">پرسش‌های رایج</span>
+            <h2>سوالاتی درباره فرورفتگی ناخن</h2>
+        </div>
+
+        <div class="faq-wrap reveal">
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>آیا فرورفتگی ناخن خودبه‌خود خوب می‌شود؟<span class="faq-toggle-icon"></span></summary>
+                    <div class="faq-answer">در موارد خفیف (درجه ۱)، با اصلاح روش کوتاه کردن ناخن و مراقبت‌های بهداشتی ممکن است بهبود یابد. اما در موارد متوسط تا شدید (درجه ۲ و ۳)، نیاز به درمان تخصصی دارد و بدون درمان ممکن است بدتر شده و به عفونت جدی منجر شود.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>آیا می‌توانم خودم ناخن فرو رفته را خارج کنم؟<span class="faq-toggle-icon"></span></summary>
+                    <div class="faq-answer">توصیه نمی‌شود. برش خودسرانه ناخن با ابزارهای غیراستریل می‌تواند منجر به عفونت، خونریزی و آسیب به بافت‌های سالم شود. بهتر است این کار توسط کارشناس انجام شود.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>آیا کفی طبی می‌تواند به بهبود فرورفتگی ناخن کمک کند؟<span class="faq-toggle-icon"></span></summary>
+                    <div class="faq-answer">بله، کفی‌های طبی با بهبود توزیع فشار و کاهش فشار روی انگشتان، می‌توانند به کاهش درد و جلوگیری از تشدید عارضه کمک کنند. همچنین انتخاب کفش مناسب با راهنمایی کارشناس اهمیت زیادی دارد.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" style="padding-top:0;">
+        <div class="cta-wavy reveal">
+            <h2>از درد و التهاب ناخن پا خسته شده‌اید؟</h2>
+            <p>با یک ارزیابی تخصصی، علت دقیق فرورفتگی ناخن شما مشخص شده و بهترین روش درمانی پیشنهاد می‌شود.</p>
+            <a href="contactus.html" class="cta-btn-white">رزرو مشاوره رایگان</a>
+        </div>
+    </section>
+
+</main>
+
+<script src="layout.js?v=20261122" data-part="footer" data-tags="فرورفتگی ناخن|ناخن فرو رفته|عفونت ناخن|مراقبت از پا|کفی طبی|اسکن کف پا|کفش طبی|توانبخشی"></script>
+
+<script src="../data/site-content.js?v=20261122" defer></script>
+<script src="content.js?v=20261122" defer></script>
+<script src="../search.js?v=20261122" defer></script>
+<script src="../main.js?v=20261122" defer></script>
+<script src="menu1.js?v=20261122" defer></script>
+
+</body>
+</html>

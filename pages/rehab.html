@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>متخصصین کلینیک آرنگ | تیم ارتوز و پروتز</title>
+    <meta name="description" content="آشنایی با تیم متخصص کلینیک آرنگ؛ فریبا هنرمندی با ۲۰ سال سابقه و لیلا قبیهی، متخصص طراحی کفی طبی. معرفی تجهیزات اسکن، نرم‌افزار طراحی و دستگاه CNC.">
+    <link rel="canonical" href="https://aranginsole.ir/rehab.html">
+    <link rel="icon" type="image/png" href="../images/logo.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="all1.css?v=20261122">
+
+    <style>
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+        @keyframes slide-in-left {
+            0% { opacity: 0; transform: translateX(40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slide-in-right {
+            0% { opacity: 0; transform: translateX(-40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .team-hero {
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 80px;
+        }
+        .team-hero .page-hero {
+            padding-bottom: 100px;
+            background: linear-gradient(145deg, #1f4a70, #102a45);
+            animation: gradient-shift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        .team-hero .page-hero-inner h1 {
+            animation: slide-in-left 0.8s ease forwards;
+        }
+        .team-hero .page-hero-inner p {
+            animation: slide-in-right 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+        .team-hero .page-hero-inner .btn-primary {
+            animation: pulse-soft 2.5s ease-in-out infinite;
+        }
+
+        .team-hero .wave-divider {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 2;
+        }
+        .team-hero .wave-divider svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            fill: #f1f5f9;
+        }
+
+        .team-hero .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+        .team-hero .bg-circle.c1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -80px;
+            animation-delay: 0s;
+        }
+        .team-hero .bg-circle.c2 {
+            width: 200px;
+            height: 200px;
+            bottom: 50px;
+            left: 20px;
+            animation-delay: 1.2s;
+        }
+        .team-hero .bg-circle.c3 {
+            width: 120px;
+            height: 120px;
+            top: 40%;
+            right: 60%;
+            animation-delay: 2.4s;
+        }
+
+        .expert-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 24px 60px 24px 60px;
+            padding: 36px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(35, 77, 120, 0.08);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px) scale(0.96);
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .expert-card.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .expert-card:nth-child(1) { transition-delay: 0.1s; }
+        .expert-card:nth-child(2) { transition-delay: 0.25s; }
+
+        .expert-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 0 0 0 80px;
+            background: linear-gradient(135deg, rgba(44, 159, 104, 0.08), transparent);
+            pointer-events: none;
+            transition: 0.4s ease;
+        }
+        .expert-card:hover::after {
+            width: 160px;
+            height: 160px;
+            border-radius: 0 0 0 160px;
+            background: linear-gradient(135deg, rgba(44, 159, 104, 0.12), transparent);
+        }
+        .expert-card:hover {
+            transform: translateY(-10px) scale(1.005);
+            box-shadow: 0 25px 55px rgba(35, 77, 120, 0.15);
+            border-color: rgba(44, 159, 104, 0.2);
+        }
+
+        .expert-card .expert-avatar {
+            flex: 0 0 140px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(44, 159, 104, 0.12), rgba(35, 77, 120, 0.06));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(35, 77, 120, 0.1);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+        .expert-card:hover .expert-avatar {
+            border-color: #2c9f68;
+            box-shadow: 0 12px 30px rgba(44, 159, 104, 0.2);
+            transform: scale(1.04);
+        }
+        .expert-card .expert-avatar .initials {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #234d78;
+            letter-spacing: 2px;
+        }
+
+        .expert-card .expert-info {
+            flex: 1;
+            min-width: 220px;
+        }
+        .expert-card .expert-info .expert-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #12233a;
+            margin-bottom: 4px;
+        }
+        .expert-card .expert-info .expert-title {
+            font-size: 1rem;
+            color: #234d78;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .expert-card .expert-info .expert-title .badge-exp {
+            display: inline-block;
+            background: rgba(44, 159, 104, 0.12);
+            color: #1f4a70;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .expert-card .expert-info p {
+            color: #4a6382;
+            line-height: 1.9;
+            font-size: 0.98rem;
+            margin-bottom: 0;
+        }
+        .expert-card .expert-info .expert-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .expert-card .expert-info .expert-specialties span {
+            background: rgba(35, 77, 120, 0.06);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1f4a70;
+            border: 1px solid rgba(35, 77, 120, 0.06);
+            transition: 0.3s ease;
+        }
+        .expert-card .expert-info .expert-specialties span:hover {
+            background: rgba(44, 159, 104, 0.12);
+            border-color: rgba(44, 159, 104, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .team-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .team-values .value-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+        .team-values .value-item.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .team-values .value-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(35, 77, 120, 0.08);
+            border-color: rgba(44, 159, 104, 0.2);
+        }
+        .team-values .value-item .value-icon svg {
+            width: 40px;
+            height: 40px;
+            color: #234d78;
+        }
+        .team-values .value-item h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #12233a;
+            margin-bottom: 6px;
+        }
+        .team-values .value-item p {
+            font-size: 0.9rem;
+            color: #4a6382;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .tech-triple {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .tech-card-main {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 35px rgba(35, 77, 120, 0.06);
+            padding: 32px 26px 28px;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .tech-card-main.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .tech-card-main:nth-child(1) { transition-delay: 0.05s; }
+        .tech-card-main:nth-child(2) { transition-delay: 0.15s; }
+        .tech-card-main:nth-child(3) { transition-delay: 0.25s; }
+
+        .tech-card-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2c9f68, #234d78);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .tech-card-main:hover::before {
+            opacity: 1;
+        }
+
+        .tech-card-main:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 55px rgba(35, 77, 120, 0.13);
+            border-color: rgba(44, 159, 104, 0.2);
+        }
+
+        .tech-card-main .tech-icon-large {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(44, 159, 104, 0.1), rgba(35, 77, 120, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #234d78;
+            margin-bottom: 18px;
+            transition: all 0.5s ease;
+            flex-shrink: 0;
+        }
+        .tech-card-main:hover .tech-icon-large {
+            background: linear-gradient(145deg, #2c9f68, #234d78);
+            color: #fff;
+            transform: scale(1.05) rotate(-4deg);
+            box-shadow: 0 12px 30px rgba(44, 159, 104, 0.2);
+        }
+        .tech-card-main .tech-icon-large svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .tech-card-main h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #12233a;
+            margin-bottom: 6px;
+        }
+
+        .tech-card-main .tech-subtitle {
+            font-size: 0.85rem;
+            color: #234d78;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .tech-card-main .tech-desc {
+            color: #4a6382;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .tech-card-main .tech-devices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .tech-card-main .tech-devices .device-item {
+            background: rgba(35, 77, 120, 0.05);
+            border: 1px solid rgba(35, 77, 120, 0.06);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1f4a70;
+            transition: all 0.3s ease;
+        }
+        .tech-card-main .tech-devices .device-item:hover {
+            background: rgba(44, 159, 104, 0.08);
+            border-color: rgba(44, 159, 104, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .cta-wavy {
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+            background: linear-gradient(145deg, #1f4a70, #102a45);
+            padding: 55px 40px;
+            text-align: center;
+            color: #fff;
+            animation: gradient-shift 10s ease infinite;
+            background-size: 200% 200%;
+        }
+        .cta-wavy::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C300,80 600,40 900,60 C1050,70 1150,50 1200,40 L1200,0 L0,0 Z' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") repeat-x bottom;
+            background-size: 1200px 80px;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .cta-wavy h2 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-wavy p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-wavy .cta-btn-white {
+            display: inline-block;
+            background: #fff;
+            color: #102a45;
+            text-decoration: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.02rem;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+        .cta-wavy .cta-btn-white:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .faq-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            background: #fff;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(var(--brand-rgb), 0.08);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .faq-item[open] {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(var(--brand-rgb), 0.15);
+        }
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 22px;
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 1.02rem;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary::marker {
+            content: "";
+        }
+        .faq-toggle-icon {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            background: rgba(var(--brand-rgb), 0.08);
+            transition: background 0.3s ease;
+        }
+        .faq-toggle-icon::before,
+        .faq-toggle-icon::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            background: var(--brand);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+        }
+        .faq-toggle-icon::before {
+            width: 12px;
+            height: 2px;
+            transform: translate(50%, -50%);
+        }
+        .faq-toggle-icon::after {
+            width: 2px;
+            height: 12px;
+            transform: translate(50%, -50%);
+        }
+        .faq-item[open] .faq-toggle-icon {
+            background: var(--accent);
+        }
+        .faq-item[open] .faq-toggle-icon::before,
+        .faq-item[open] .faq-toggle-icon::after {
+            background: #fff;
+        }
+        .faq-item[open] .faq-toggle-icon::after {
+            transform: translate(50%, -50%) rotate(90deg);
+            opacity: 0;
+        }
+        .faq-answer {
+            padding: 0 22px 22px;
+            color: var(--ink-soft);
+            line-height: 1.95;
+            font-size: 0.98rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 50px;
+        }
+        .section-heading .kicker {
+            color: #234d78;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .section-heading h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: #12233a;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .section-heading p {
+            color: #4a6382;
+            line-height: 1.9;
+            font-size: 1.02rem;
+        }
+
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .tech-triple {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .team-hero .wave-divider {
+                height: 40px;
+            }
+            .expert-card {
+                border-radius: 18px 40px 18px 40px;
+                padding: 24px 18px;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .expert-card .expert-avatar {
+                flex: 0 0 110px;
+                width: 110px;
+                height: 110px;
+            }
+            .expert-card .expert-avatar .initials {
+                font-size: 2.2rem;
+            }
+            .expert-card .expert-info .expert-title {
+                justify-content: center;
+            }
+            .expert-card .expert-info .expert-specialties {
+                justify-content: center;
+            }
+            .team-values {
+                grid-template-columns: 1fr;
+            }
+            .tech-triple {
+                grid-template-columns: 1fr;
+            }
+            .cta-wavy {
+                padding: 40px 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .expert-card .expert-avatar {
+                flex: 0 0 90px;
+                width: 90px;
+                height: 90px;
+            }
+            .expert-card .expert-avatar .initials {
+                font-size: 1.8rem;
+            }
+            .expert-card .expert-info .expert-name {
+                font-size: 1.2rem;
+            }
+            .tech-card-main {
+                padding: 24px 18px 22px;
+            }
+            .tech-card-main .tech-icon-large {
+                width: 56px;
+                height: 56px;
+            }
+            .tech-card-main .tech-icon-large svg {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <button class="hamburger" id="hamburgerBtn" aria-label="باز و بسته کردن منو" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <a href="../index.html">
+        <img id="logo" src="../images/logo.jpeg" alt="لوگوی کلینیک تخصصی آرنگ" width="70" height="70" />
+    </a>
+
+<script src="layout.js?v=20261122" data-part="nav"></script>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+</header>
+
+<main>
+
+    <section class="team-hero">
+        <div class="page-hero" style="position: relative; z-index: 1;">
+            <div class="bg-circle c1"></div>
+            <div class="bg-circle c2"></div>
+            <div class="bg-circle c3"></div>
+
+            <div class="page-hero-inner" style="position: relative; z-index: 1;">
+                <span class="eyebrow">کلینیک تخصصی آرنگ / تیم متخصص</span>
+                <h1>متخصصین توانبخشی</h1>
+                <p>تیم متخصص کلینیک آرنگ با سال‌ها تجربه در زمینه ارتوز و پروتز، طراحی و ساخت کفی طبی اختصاصی، در کنار شماست تا بهترین راه‌حل‌های درمانی را برای سلامت پای شما ارائه دهد. هر بیمار برای ما منحصربه‌فرد است و هر کفی با دقت و تخصص کامل طراحی می‌شود.</p>
+                <div style="margin-top: 28px;">
+                    <a href="contactus.html" class="btn-primary">دریافت مشاوره رایگان</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+                <path d="M0,40 C200,90 400,20 600,60 C800,100 1000,30 1200,50 L1200,100 L0,100 Z"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">تیم ما</span>
+            <h2>آشنایی با متخصصین کلینیک آرنگ</h2>
+            <p>ترکیبی از تجربه، تخصص و تعهد به سلامت پای شما</p>
+        </div>
+
+        <div class="expert-card reveal">
+            <div class="expert-avatar">
+                <span class="initials"><img src="../images/arang-alman.jpeg" alt="فریبا هنرمندی" loading="lazy"></span>
+            </div>
+            <div class="expert-info">
+                <div class="expert-name">فریبا هنرمندی</div>
+                <div class="expert-title">
+                    کارشناسی ارشد ارتوز و پروتز
+                    <span class="badge-exp">۲۰ سال سابقه</span>
+                </div>
+                <p>
+                    متخصص طراحی و ساخت کفی طبی اختصاصی با بیش از دو دهه تجربه درخشان. فریبا هنرمندی با بهره‌گیری از به‌روزترین متدهای ارزیابی فشار کف پا و طراحی ارتوز، هزاران بیمار را در مسیر بهبودی و رهایی از دردهای مزمن پا همراهی کرده است. تخصص ایشان در ترکیب دانش علمی با ظرافت‌های عملی، کفی‌هایی را می‌سازد که نه تنها درمانگر، بلکه همراهی راحت برای هر قدم شماست.
+                </p>
+                <div class="expert-specialties">
+                    <span>طراحی کفی طبی اختصاصی</span>
+                    <span>اسکن داینامیک فشار کف پا</span>
+                    <span>ارتوزهای ورزشی</span>
+                    <span>اصلاح ناهنجاری‌های پا</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="expert-card reveal" style="margin-top: 30px;">
+            <div class="expert-avatar">
+                <span class="initials"><img src="../images/logo.jpeg" alt="لیلا قبیتی" loading="lazy"></span>
+            </div>
+            <div class="expert-info">
+                <div class="expert-name">لیلا قبیتی</div>
+                <div class="expert-title">
+                    کارشناسی ارشد ارتوز و پروتز
+                    <span class="badge-exp">۱۲ سال سابقه</span>
+                </div>
+                <p>
+                    متخصص طراحی و ساخت کفی طبی با رویکردی دقیق و بیمارمحور. لیلا قبیهی با سال‌ها تجربه در زمینه ارزیابی و اصلاح مشکلات کف پا، همواره به دنبال ارائه‌ی راه‌حل‌هایی است که هم از نظر علمی معتبر و هم از نظر کاربردی راحت و مؤثر باشند. دقت ایشان در جزئیات آناتومی پا و توجه به نیازهای فردی هر بیمار، باعث شده است تا کفی‌های طراحی‌شده توسط ایشان از بالاترین سطح کیفیت و تطابق برخوردار باشند.
+                </p>
+                <div class="expert-specialties">
+                    <span>طراحی کفی طبی روزمره</span>
+                    <span>ارزیابی ساختار پا</span>
+                    <span>اکسسوری‌های سیلیکونی</span>
+                    <span>مشاوره انتخاب کفش</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-heading reveal">
+            <span class="kicker">چرا تیم آرنگ</span>
+            <h2>دلایل انتخاب تیم تخصصی ما</h2>
+            <p>تخصص، تجربه و تعهد، سه اصل اساسی در تمام خدمات کلینیک آرنگ</p>
+        </div>
+
+        <div class="team-values">
+            <div class="value-item reveal">
+                <span class="value-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </span>
+                <h4>تجربه و تخصص</h4>
+                <p>بیش از ۲۰ سال تجربه در طراحی و ساخت کفی طبی و ارتوزهای تخصصی با به‌روزترین تجهیزات</p>
+            </div>
+            <div class="value-item reveal">
+                <span class="value-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6"/><path d="M9 16h6"/><path d="M9 8h6"/><path d="M4 4h16"/><path d="M4 20h16"/></svg>
+                </span>
+                <h4>طراحی اختصاصی</h4>
+                <p>هر کفی طبی دقیقاً بر اساس آناتومی پای شما و با استفاده از اسکن دقیق طراحی و ساخته می‌شود</p>
+            </div>
+            <div class="value-item reveal">
+                <span class="value-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <h4>تعهد به کیفیت</h4>
+                <p>استفاده از مرغوب‌ترین متریال‌های پزشکی و رعایت دقیق استانداردهای جهانی در ساخت محصولات</p>
+            </div>
+        </div>
+    </section>
+
+<section class="about-section">
+    <div class="section-heading reveal">
+        <span class="kicker">تکنولوژی و تجهیزات</span>
+        <h2>تجهیزات پیشرفته کلینیک آرنگ</h2>
+        <p>از اسکن دقیق تا طراحی هوشمند و تراش با دقت میکرونی</p>
+    </div>
+
+    <div class="tech-rows">
+
+        <div class="tech-row reveal">
+            <div class="tech-row-header">
+                <div class="tech-row-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+                </div>
+                <div>
+                    <h3>اسکن دقیق کف پا</h3>
+                    <span class="tech-row-sub">اندازه‌گیری فشار و ساختار</span>
+                </div>
+            </div>
+            <div class="tech-items">
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQweWbqBBW6N80tK31DnMDidU59TdrbFFbUCZcO7p3xRQ&s=10" alt="دستگاه Novel" loading="lazy">
+                    <div>
+                        <span class="item-name">نوول (Novel)</span>
+                        <span class="item-desc">صفحه‌ی اندازه‌گیری فشار داینامیک برای آنالیز راه‌رفتن</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVQxBgfOxtPAS0RWvG9pjwmk_a-2yTjEuLT9itOE1LoQ&s=10" alt="دستگاه Zebris" loading="lazy">
+                    <div>
+                        <span class="item-name">زبریس (Zebris)</span>
+                        <span class="item-desc">سیستم اسکن استاتیک و داینامیک برای نقشه‌برداری دقیق از قوس کف پا</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRquaLfUt0Jp_3dMpPmgqbWtcNrdBeKFuwMQmMNScqm1w&s=10" alt="سیستم Pedar" loading="lazy">
+                    <div>
+                        <span class="item-name">پدار (Pedar)</span>
+                        <span class="item-desc">سیستم اندازه‌گیری فشار درون کفش در شرایط واقعی</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxeK5eOTeJ9YLmR4FSYgoPZ3oP7psPmC0wR7N5NEnjQA&s=10" alt="اسکن سه بعدی" loading="lazy">
+                    <div>
+                        <span class="item-name">اسکن سه‌بعدی</span>
+                        <span class="item-desc">تهیه‌ی مدل کامل آناتومیک کف پا برای طراحی دقیق‌تر</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-row reveal">
+            <div class="tech-row-header">
+                <div class="tech-row-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div>
+                    <h3>نرم‌افزار طراحی</h3>
+                    <span class="tech-row-sub">مدل‌سازی و بهینه‌سازی</span>
+                </div>
+            </div>
+            <div class="tech-items">
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXXVi5o0I67CprysU5mvRzmz9bwOwFIk90w9rHQTV_9C7TQrIroumNeQ8&s=10" alt="مدل سازی سه بعدی" loading="lazy">
+                    <div>
+                        <span class="item-name">مدل‌سازی سه‌بعدی</span>
+                        <span class="item-desc">تبدیل داده‌های اسکن به مدل دیجیتال دقیق از کف پای شما</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCC5cM8UYrDcQp6P6bIkH0jYFvGhz9UXOQzMWhSre1rg&s=10" alt="طراحی اختصاصی" loading="lazy">
+                    <div>
+                        <span class="item-name">طراحی اختصاصی</span>
+                        <span class="item-desc">ایجاد کفی متناسب با آناتومی منحصربه‌فرد پای هر بیمار</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1OyHr2g4PAW9HcLdQAHzY5NyAjF4cG_PdOkgUCE8a8g&s=10" alt="بهینه سازی فشار" loading="lazy">
+                    <div>
+                        <span class="item-name">بهینه‌سازی فشار</span>
+                        <span class="item-desc">شبیه‌سازی و تنظیم نقاط تماس برای توزیع یکنواخت فشار</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-row reveal">
+            <div class="tech-row-header">
+                <div class="tech-row-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 2v2"/><path d="M15 2v2"/><path d="M9 20v2"/><path d="M15 20v2"/><path d="M2 9h2"/><path d="M2 15h2"/><path d="M20 9h2"/><path d="M20 15h2"/></svg>
+                </div>
+                <div>
+                    <h3>دستگاه تراش CNC</h3>
+                    <span class="tech-row-sub">ساخت با دقت میکرونی</span>
+                </div>
+            </div>
+            <div class="tech-items">
+                <div class="tech-item">
+                    <img src="https://www.feetinform.de/wp-content/uploads/2025/05/Hamster-Fraese.jpg" alt="دقت میکرونی" loading="lazy">
+                    <div>
+                        <span class="item-name">دقت میکرونی</span>
+                        <span class="item-desc">تراش کفی با دقت زیر یک میلی‌متر مطابق با مدل طراحی‌شده</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSED31fnWirZuFE6eyqAlYPhNdukPbTzcY4qPUnCAp_fNkpL2v4KxLg7MmP&s=10" alt="تکرارپذیری بالا" loading="lazy">
+                    <div>
+                        <span class="item-name">تکرارپذیری بالا</span>
+                        <span class="item-desc">امکان تولید مجدد کفی‌های یدکی با همان کیفیت و دقت</span>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWRssymHJnNQuxTxnEeDG8d07DUIsge5AiLyC6fJLIVju42izIR6DpUbg&s=10" alt="ساخت سریع" loading="lazy">
+                    <div>
+                        <span class="item-name">ساخت سریع</span>
+                        <span class="item-desc">کاهش زمان ساخت و افزایش سرعت تحویل به بیماران</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer">© تمامی حقوق برای کلینیک تخصصی آرنگ محفوظ است.</footer>
+
+<script src="../data/site-content.js?v=20261122" defer></script>
+<script src="content.js?v=20261122" defer></script>
+<script src="../search.js?v=20261122" defer></script>
+<script src="../main.js?v=20261122" defer></script>
+<script src="menu1.js?v=20261122" defer></script>
+
+</body>
+</html>

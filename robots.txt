@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /mpanel/
+Disallow: /files/
+Disallow: /includes/
+Disallow: /pages/index.html
+
+Sitemap: https://aranginsole.ir/sitemap.xml
